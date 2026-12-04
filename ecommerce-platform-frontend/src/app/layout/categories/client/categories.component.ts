@@ -1,4 +1,4 @@
-import {Component, Inject, OnDestroy, OnInit, PLATFORM_ID} from '@angular/core';
+import {Component, Inject, OnDestroy, OnInit, PLATFORM_ID, ChangeDetectionStrategy} from '@angular/core';
 import {isPlatformBrowser} from '@angular/common';
 import {CategoryService} from '../../../services/category.service';
 import {ResponseCategoryDTO} from '../../../dto/category/response-category-dto';
@@ -7,6 +7,7 @@ import {ResponseCategoryDTO} from '../../../dto/category/response-category-dto';
   selector: 'app-categories',
   templateUrl: './categories.component.html',
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./categories.component.scss']
 })
 export class CategoriesComponent implements OnInit, OnDestroy {

@@ -1,19 +1,18 @@
-import { Component, Inject, Input, Output, EventEmitter, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
+import { Component, Inject, Input, Output, EventEmitter, OnDestroy, OnInit, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import {BaseUpdateOrResponseDTO} from '../../../dto/base/base-update-or-response.dto';
 import {TranslatePipe} from '@ngx-translate/core';
 import {MatIcon} from '@angular/material/icon';
-import {NgForOf, NgIf} from '@angular/common';
+
 
 @Component({
   selector: 'app-card-gallery',
   templateUrl: './card-gallery.component.html',
   imports: [
     MatIcon,
-    TranslatePipe,
-    NgIf,
-    NgForOf
-  ],
+    TranslatePipe
+],
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./card-gallery.component.scss']
 })
 export class CardGalleryComponent<T extends BaseUpdateOrResponseDTO> implements OnInit, OnDestroy {

@@ -1,10 +1,11 @@
-import {Component, EventEmitter, Output} from '@angular/core';
+import {Component, EventEmitter, Output, ChangeDetectionStrategy} from '@angular/core';
 import {AuthService} from '../../services/auth.service';
 
 @Component({
   selector: 'app-auth-popup',
   templateUrl: './auth-popup.component.html',
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./auth-popup.component.scss']
 })
 export class AuthPopupComponent {

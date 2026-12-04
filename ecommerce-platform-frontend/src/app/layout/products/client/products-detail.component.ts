@@ -1,4 +1,4 @@
-import {Component, HostListener, Inject, OnDestroy, OnInit, PLATFORM_ID} from '@angular/core';
+import {Component, HostListener, Inject, OnDestroy, OnInit, PLATFORM_ID, ChangeDetectionStrategy} from '@angular/core';
 import {isPlatformBrowser} from '@angular/common';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ProductService} from '../../../services/product.service';
@@ -16,6 +16,7 @@ import {TranslateService} from '@ngx-translate/core';
   selector: 'app-products-detail',
   templateUrl: './products-detail.component.html',
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./products-detail.component.scss'],
 })
 export class ProductsDetailComponent implements OnInit, OnDestroy {

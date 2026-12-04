@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {forkJoin, of, Subscription, Subject} from 'rxjs';
 import {catchError, map, switchMap, takeUntil} from 'rxjs/operators';
 import {ResponseMixtureDTO} from '../../../dto/mixtures/response-mixture-dto';
@@ -33,6 +33,7 @@ interface OrderItemWithDetails extends CartItemDTO {
   selector: 'app-order-detail-admin',
   templateUrl: './orders-admin-detail.component.html',
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./orders-admin-detail.component.scss']
 })
 export class OrdersAdminDetailComponent implements OnInit, OnDestroy {

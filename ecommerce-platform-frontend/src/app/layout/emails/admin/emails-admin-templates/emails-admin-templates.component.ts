@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
@@ -23,6 +23,7 @@ import { ResponseEmailDTO } from '../../../../dto/email/response-email-dto';
   templateUrl: './emails-admin-templates.component.html',
   styleUrls: ['./emails-admin-templates.component.scss'],
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   animations: [
     trigger('previewToggle', [
       state('hidden', style({

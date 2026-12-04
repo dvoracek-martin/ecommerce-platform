@@ -8,233 +8,276 @@
           <mat-icon>chevron_left</mat-icon>
         </button>
         <div class="category-nav-row">
-          <div *ngFor="let category of categories; let i = index"
-               class="category-nav-item"
-               [class.active]="i === activeCategoryIndex"
-               (click)="jumpToCategoryAndScroll(i)">
-            <ng-container *ngIf="category.media?.[0]?.contentType?.startsWith('image/'); else categoryPlaceholder">
-              <img [src]="'data:' + category.media[0].contentType + ';base64,' + category.media[0].base64Data"
-                   alt="{{ category.translatedName }}"
-                   class="category-image"/>
-            </ng-container>
-            <ng-template #categoryPlaceholder>
-              <div class="category-placeholder">{{ category.translatedName }}</div>
-            </ng-template>
-            <div class="category-name">{{ category.translatedName }}</div>
+          @for (category of categories; track category; let i = $index) {
+            <div
+              class="category-nav-item"
+              [class.active]="i === activeCategoryIndex"
+              (click)="jumpToCategoryAndScroll(i)">
+              @if (category.media?.[0]?.contentType?.startsWith('image/')) {
+                <img [src]="'data:' + category.media[0].contentType + ';base64,' + category.media[0].base64Data"
+                  alt="{{ category.translatedName }}"
+                  class="category-image"/>
+                } @else {
+                  <div class="category-placeholder">{{ category.translatedName }}</div>
+                }
+                <div class="category-name">{{ category.translatedName }}</div>
+              </div>
+            }
           </div>
+          <button class="carousel-btn right" (click)="nextCategory()"
+            [disabled]="activeCategoryIndex === categories.length - 1">
+            <mat-icon>chevron_right</mat-icon>
+          </button>
         </div>
-        <button class="carousel-btn right" (click)="nextCategory()"
-                [disabled]="activeCategoryIndex === categories.length - 1">
-          <mat-icon>chevron_right</mat-icon>
-        </button>
       </div>
-    </div>
 
-    <!-- Loading State -->
-    <div *ngIf="isLoading" class="loading-section">
-      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
-      <div class="loading-text">{{ 'COMMON.LOADING' | translate }}</div>
-    </div>
+      <!-- Loading State -->
+      @if (isLoading) {
+        <div class="loading-section">
+          <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+          <div class="loading-text">{{ 'COMMON.LOADING' | translate }}</div>
+        </div>
+      }
 
-    <!-- Error State -->
-    <div *ngIf="error" class="error-section">
-      <mat-icon color="warn" class="error-icon">error_outline</mat-icon>
-      <div class="error-text">{{ error }}</div>
-      <button mat-stroked-button color="warn" (click)="navigateHome()">
-        <mat-icon>arrow_back</mat-icon>
-        {{ 'COMMON.BACK_TO_HOME' | translate }}
-      </button>
-    </div>
+      <!-- Error State -->
+      @if (error) {
+        <div class="error-section">
+          <mat-icon color="warn" class="error-icon">error_outline</mat-icon>
+          <div class="error-text">{{ error }}</div>
+          <button mat-stroked-button color="warn" (click)="navigateHome()">
+            <mat-icon>arrow_back</mat-icon>
+            {{ 'COMMON.BACK_TO_HOME' | translate }}
+          </button>
+        </div>
+      }
 
-    <!-- Products Carousel -->
-    <div class="main-content-wrapper" *ngIf="!isLoading && !error">
-      <div class="products-carousel-wrapper">
-        <div class="products-carousel-container">
-          <div class="products-carousel-inner" [style.transform]="'translateX(-' + activeCategoryIndex * 100 + '%)'">
-            <div *ngFor="let category of categories" class="category-section">
-              <h2 class="category-title">{{ category.translatedName }}</h2>
-              <div class="products-row">
-                <div *ngFor="let product of productsByCategory[category.id]; trackBy: trackById"
-                     class="product-card"
-                     [id]="'product-card-' + product.id">
-                  <ng-container *ngIf="product.media?.length; else noMedia">
-                    <img *ngIf="product.media[0].contentType?.startsWith('image/')"
-                         [src]="'data:' + product.media[0].contentType + ';base64,' + product.media[0].base64Data"
-                         alt="{{ product.media[0].objectKey }}"
-                         class="product-image"/>
-                    <video *ngIf="product.media[0].contentType?.startsWith('video/')"
-                           class="product-image"
-                           muted autoplay loop preload="metadata" playsinline>
-                      <source [src]="'data:' + product.media[0].contentType + ';base64,' + product.media[0].base64Data"
-                              [type]="product.media[0].contentType"/>
-                    </video>
-                  </ng-container>
-                  <ng-template #noMedia>
-                    <div class="no-media">{{ 'PRODUCTS.NO_MEDIA' | translate }}</div>
-                  </ng-template>
+      <!-- Products Carousel -->
+      @if (!isLoading && !error) {
+        <div class="main-content-wrapper">
+          <div class="products-carousel-wrapper">
+            <div class="products-carousel-container">
+              <div class="products-carousel-inner" [style.transform]="'translateX(-' + activeCategoryIndex * 100 + '%)'">
+                @for (category of categories; track category) {
+                  <div class="category-section">
+                    <h2 class="category-title">{{ category.translatedName }}</h2>
+                    <div class="products-row">
+                      @for (product of productsByCategory[category.id]; track trackById($index, product)) {
+                        <div
+                          class="product-card"
+                          [id]="'product-card-' + product.id">
+                          @if (product.media?.length) {
+                            @if (product.media[0].contentType?.startsWith('image/')) {
+                              <img
+                                [src]="'data:' + product.media[0].contentType + ';base64,' + product.media[0].base64Data"
+                                alt="{{ product.media[0].objectKey }}"
+                                class="product-image"/>
+                            }
+                            @if (product.media[0].contentType?.startsWith('video/')) {
+                              <video
+                                class="product-image"
+                                muted autoplay loop preload="metadata" playsinline>
+                                <source [src]="'data:' + product.media[0].contentType + ';base64,' + product.media[0].base64Data"
+                                  [type]="product.media[0].contentType"/>
+                                </video>
+                              }
+                            } @else {
+                              <div class="no-media">{{ 'PRODUCTS.NO_MEDIA' | translate }}</div>
+                            }
+                            <div class="product-name">{{ product.translatedName }}</div>
+                            <div class="product-description">{{ product.translatedDescription }}</div>
+                            <div class="product-bottom">
+                              <button class="product-info-btn" (click)="showProductInfo(product)">
+                                <mat-icon>info</mat-icon>
+                              </button>
+                              <div class="product-price">{{ product.price | swissCurrency}}</div>
+                              <button class="add-mixture-btn"
+                                [disabled]="isAddButtonDisabled(product) || addingProductId === product.id"
+                                [title]="getAddButtonTooltip(product)"
+                                (click)="addProductToMixture(product)">
+                                @if (addingProductId === product.id) {
+                                  <div class="adding-animation">
+                                    <span class="icon-pulse">✓</span>
+                                  </div>
+                                } @else {
+                                  @if (!isAddButtonDisabled(product)) {
+                                    {{ 'PRODUCTS.ADD' | translate }}
+                                  }
+                                  @if (isAddButtonDisabled(product)) {
+                                    {{ 'PRODUCTS.GRID_FULL' | translate }}
+                                  }
+                                }
+                              </button>
+                            </div>
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
 
-                  <div class="product-name">{{ product.translatedName }}</div>
-                  <div class="product-description">{{ product.translatedDescription }}</div>
-                  <div class="product-bottom">
-                    <button class="product-info-btn" (click)="showProductInfo(product)">
-                      <mat-icon>info</mat-icon>
-                    </button>
-                    <div class="product-price">{{ product.price | swissCurrency}}</div>
-                    <button class="add-mixture-btn"
-                            [disabled]="isAddButtonDisabled(product) || addingProductId === product.id"
-                            [title]="getAddButtonTooltip(product)"
-                            (click)="addProductToMixture(product)">
-                      <ng-container *ngIf="addingProductId === product.id; else defaultAdd">
-                        <div class="adding-animation">
-                          <span class="icon-pulse">✓</span>
-                        </div>
-                      </ng-container>
-                      <ng-template #defaultAdd>
-                        <ng-container *ngIf="!isAddButtonDisabled(product)">{{ 'PRODUCTS.ADD' | translate }}</ng-container>
-                        <ng-container *ngIf="isAddButtonDisabled(product)">{{ 'PRODUCTS.GRID_FULL' | translate }}</ng-container>
-                      </ng-template>
-                    </button>
+      <!-- Mixture Grid -->
+      <div class="mixture-container">
+        <div class="mixture-name-container">
+          @if (!isEditingName) {
+            <h2 (click)="editName()">{{ mixtureName }}</h2>
+          }
+          @if (isEditingName) {
+            <input
+              #nameInput
+              type="text"
+              [(ngModel)]="mixtureName"
+              (blur)="saveName()"
+              (keyup.enter)="saveName()"
+              class="editable-name"
+              [placeholder]="'MIXTURE.NAME_PLACEHOLDER' | translate"/>
+          }
+          @if (!isEditingName) {
+            <button class="btn-edit" (click)="editName()">
+              <mat-icon>edit</mat-icon>
+            </button>
+          }
+        </div>
+
+        <!-- Warning message for default name -->
+        @if (isDefaultName()) {
+          <div class="name-warning">
+            <span>{{ 'MIXTURE.NAME_REQUIRED' | translate }}</span>
+          </div>
+        }
+
+        <div class="mixture-grid">
+          @for (product of mixedProducts; track trackByMixtureIndex(index, product); let index = $index) {
+            <div class="mixed-product-card"
+              [ngClass]="{'premium-card': index === 4}"
+              [id]="'mixed-card-' + index">
+              @if (product; as p) {
+                @if (p.media?.[0]?.contentType?.startsWith('image/')) {
+                  <img
+                    [src]="'data:' + p.media[0].contentType + ';base64,' + p.media[0].base64Data"
+                    class="mixed-product-image"
+                    alt="{{ p.translatedName }}"/>
+                }
+                <div class="mixed-product-name">{{ p.translatedName }}</div>
+                <button class="btn-remove" (click)="removeProductFromMixture(index)">×</button>
+              }
+              @if (!product) {
+                <div class="empty-grid-cell">
+                  <div class="empty-cell-text">
+                    <span class="icon-plus">+</span>
+                    {{ 'MIXTURE.ADD_PRODUCT' | translate }}
                   </div>
                 </div>
-              </div>
+              }
             </div>
+          }
+        </div>
+
+        <!-- Mixture Summary -->
+        <div class="mixture-summary">
+          <h3>{{ 'MIXTURE.SUMMARY' | translate }}</h3>
+          @for (item of getProductsByCategoryInMixture() | keyvalue; track item) {
+            <h4 class="category-heading">{{ item.key }}</h4>
+            <ul>
+              @for (summary of item.value; track trackBySummaryProductId($index, summary)) {
+                <li>
+                  <span class="product-count">{{ summary.count }}×</span>
+                  {{ summary.product.translatedName }}
+                  <span class="product-price-summary">{{ summary.totalPrice | swissCurrency}}</span>
+                </li>
+              }
+            </ul>
+          }
+          <div class="final-price">
+            {{ 'MIXTURE.TOTAL' | translate }}: {{ calculateTotalPrice() | swissCurrency}}
+          </div>
+          <div class="mixture-actions">
+            <span
+              matTooltip="{{ isDefaultName() ? ('MIXTURE.NAME_REQUIRED' | translate) : '' }}"
+              [matTooltipDisabled]="!isDefaultName()" matTooltipShowDelay="200"
+              class="tooltip-wrapper">
+              <button class="add-to-cart-btn"
+                [disabled]="isDefaultName() || getNonNullMixedProductsCount() === 0"
+                (click)="addMixtureToCart()">
+                <mat-icon>shopping_cart</mat-icon>
+                {{ 'MIXTURE.ADD_TO_CART' | translate }}
+              </button>
+            </span>
           </div>
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- Mixture Grid -->
-  <div class="mixture-container">
-    <div class="mixture-name-container">
-      <h2 *ngIf="!isEditingName" (click)="editName()">{{ mixtureName }}</h2>
-      <input *ngIf="isEditingName"
-             #nameInput
-             type="text"
-             [(ngModel)]="mixtureName"
-             (blur)="saveName()"
-             (keyup.enter)="saveName()"
-             class="editable-name"
-             [placeholder]="'MIXTURE.NAME_PLACEHOLDER' | translate"/>
-      <button *ngIf="!isEditingName" class="btn-edit" (click)="editName()">
-        <mat-icon>edit</mat-icon>
-      </button>
-    </div>
-
-    <!-- Warning message for default name -->
-    <div *ngIf="isDefaultName()" class="name-warning">
-      <span>{{ 'MIXTURE.NAME_REQUIRED' | translate }}</span>
-    </div>
-
-    <div class="mixture-grid">
-      <ng-container *ngFor="let product of mixedProducts; let index = index; trackBy: trackByMixtureIndex">
-        <div class="mixed-product-card"
-             [ngClass]="{'premium-card': index === 4}"
-             [id]="'mixed-card-' + index">
-          <ng-container *ngIf="product as p">
-            <img *ngIf="p.media?.[0]?.contentType?.startsWith('image/')"
-                 [src]="'data:' + p.media[0].contentType + ';base64,' + p.media[0].base64Data"
-                 class="mixed-product-image"
-                 alt="{{ p.translatedName }}"/>
-            <div class="mixed-product-name">{{ p.translatedName }}</div>
-            <button class="btn-remove" (click)="removeProductFromMixture(index)">×</button>
-          </ng-container>
-          <div *ngIf="!product" class="empty-grid-cell">
-            <div class="empty-cell-text">
-              <span class="icon-plus">+</span>
-              {{ 'MIXTURE.ADD_PRODUCT' | translate }}
-            </div>
-          </div>
-        </div>
-      </ng-container>
-    </div>
-
-    <!-- Mixture Summary -->
-    <div class="mixture-summary">
-      <h3>{{ 'MIXTURE.SUMMARY' | translate }}</h3>
-      <ng-container *ngFor="let item of getProductsByCategoryInMixture() | keyvalue">
-        <h4 class="category-heading">{{ item.key }}</h4>
-        <ul>
-          <li *ngFor="let summary of item.value; trackBy: trackBySummaryProductId">
-            <span class="product-count">{{ summary.count }}×</span>
-            {{ summary.product.translatedName }}
-            <span class="product-price-summary">{{ summary.totalPrice | swissCurrency}}</span>
-          </li>
-        </ul>
-      </ng-container>
-      <div class="final-price">
-        {{ 'MIXTURE.TOTAL' | translate }}: {{ calculateTotalPrice() | swissCurrency}}
-      </div>
-      <div class="mixture-actions">
-        <span
-          matTooltip="{{ isDefaultName() ? ('MIXTURE.NAME_REQUIRED' | translate) : '' }}"
-          [matTooltipDisabled]="!isDefaultName()" matTooltipShowDelay="200"
-          class="tooltip-wrapper">
-          <button class="add-to-cart-btn"
-                  [disabled]="isDefaultName() || getNonNullMixedProductsCount() === 0"
-                  (click)="addMixtureToCart()">
-            <mat-icon>shopping_cart</mat-icon>
-            {{ 'MIXTURE.ADD_TO_CART' | translate }}
-          </button>
-        </span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Product Info Popup -->
-  <div *ngIf="showInfoPopup" class="popup-overlay" (click)="closePopup()">
-    <div class="popup-content" (click)="$event.stopPropagation()">
-      <button class="popup-close-btn" (click)="closePopup()">
-        <mat-icon>close</mat-icon>
-      </button>
-      <div *ngIf="selectedProduct" class="popup-flex-container">
-        <div class="popup-media-container">
-          <ng-container *ngIf="selectedProduct.media?.length; else noMediaPopup">
-            <img *ngIf="selectedProduct.media[0].contentType?.startsWith('image/')"
-                 [src]="'data:' + selectedProduct.media[0].contentType + ';base64,' + selectedProduct.media[0].base64Data"
-                 class="popup-image"
-                 alt="{{ selectedProduct.media[0].objectKey }}"/>
-            <video *ngIf="selectedProduct.media[0].contentType?.startsWith('video/')"
-                   class="popup-image"
-                   muted autoplay loop playsinline>
-              <source
-                [src]="'data:' + selectedProduct.media[0].contentType + ';base64,' + selectedProduct.media[0].base64Data"
-                [type]="selectedProduct.media[0].contentType"/>
-            </video>
-          </ng-container>
-          <ng-template #noMediaPopup>
-            <div class="no-media-popup">{{ 'PRODUCTS.NO_MEDIA' | translate }}</div>
-          </ng-template>
-        </div>
-
-        <div class="popup-scroll-content">
-          <div class="popup-details">
-            <h2 class="popup-product-name">{{ selectedProduct.translatedName }}</h2>
-            <div class="popup-price">{{ selectedProduct.price | swissCurrency}}</div>
-
-            <div class="popup-info-grid">
-              <div *ngIf="selectedProduct.translatedDescription" class="info-item">
-                <span class="info-label">{{ 'PRODUCTS.DESCRIPTION' | translate }}:</span>
-                <p>{{ selectedProduct.translatedDescription }}</p>
-              </div>
-              <div *ngIf="selectedProduct.responseTagDTOS?.length" class="info-item">
-                <span class="info-label">{{ 'PRODUCTS.TAGS' | translate }}:</span>
-                <div class="tags-container">
-                  <span *ngFor="let tag of selectedProduct.responseTagDTOS" class="tag">{{ tag.translatedName }}</span>
+      <!-- Product Info Popup -->
+      @if (showInfoPopup) {
+        <div class="popup-overlay" (click)="closePopup()">
+          <div class="popup-content" (click)="$event.stopPropagation()">
+            <button class="popup-close-btn" (click)="closePopup()">
+              <mat-icon>close</mat-icon>
+            </button>
+            @if (selectedProduct) {
+              <div class="popup-flex-container">
+                <div class="popup-media-container">
+                  @if (selectedProduct.media?.length) {
+                    @if (selectedProduct.media[0].contentType?.startsWith('image/')) {
+                      <img
+                        [src]="'data:' + selectedProduct.media[0].contentType + ';base64,' + selectedProduct.media[0].base64Data"
+                        class="popup-image"
+                        alt="{{ selectedProduct.media[0].objectKey }}"/>
+                    }
+                    @if (selectedProduct.media[0].contentType?.startsWith('video/')) {
+                      <video
+                        class="popup-image"
+                        muted autoplay loop playsinline>
+                        <source
+                          [src]="'data:' + selectedProduct.media[0].contentType + ';base64,' + selectedProduct.media[0].base64Data"
+                          [type]="selectedProduct.media[0].contentType"/>
+                        </video>
+                      }
+                    } @else {
+                      <div class="no-media-popup">{{ 'PRODUCTS.NO_MEDIA' | translate }}</div>
+                    }
+                  </div>
+                  <div class="popup-scroll-content">
+                    <div class="popup-details">
+                      <h2 class="popup-product-name">{{ selectedProduct.translatedName }}</h2>
+                      <div class="popup-price">{{ selectedProduct.price | swissCurrency}}</div>
+                      <div class="popup-info-grid">
+                        @if (selectedProduct.translatedDescription) {
+                          <div class="info-item">
+                            <span class="info-label">{{ 'PRODUCTS.DESCRIPTION' | translate }}:</span>
+                            <p>{{ selectedProduct.translatedDescription }}</p>
+                          </div>
+                        }
+                        @if (selectedProduct.responseTagDTOS?.length) {
+                          <div class="info-item">
+                            <span class="info-label">{{ 'PRODUCTS.TAGS' | translate }}:</span>
+                            <div class="tags-container">
+                              @for (tag of selectedProduct.responseTagDTOS; track tag) {
+                                <span class="tag">{{ tag.translatedName }}</span>
+                              }
+                            </div>
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              }
             </div>
           </div>
-        </div>
+        }
+        <!-- Loading Overlay -->
+        @if (isAddingToCart) {
+          <div class="mixture-loading-overlay">
+            <div class="mixture-loading-content">
+              <mat-spinner diameter="60" class="centered-spinner"></mat-spinner>
+              <h3>{{ 'MIXTURE.ADDING_TO_CART' | translate }}</h3>
+              <p>{{ 'MIXTURE.PLEASE_WAIT' | translate }}</p>
+            </div>
+          </div>
+        }
       </div>
-    </div>
-  </div>
-  <!-- Loading Overlay -->
-  <div *ngIf="isAddingToCart" class="mixture-loading-overlay">
-    <div class="mixture-loading-content">
-      <mat-spinner diameter="60" class="centered-spinner"></mat-spinner>
-      <h3>{{ 'MIXTURE.ADDING_TO_CART' | translate }}</h3>
-      <p>{{ 'MIXTURE.PLEASE_WAIT' | translate }}</p>
-    </div>
-  </div>
-</div>

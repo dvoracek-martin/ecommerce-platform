@@ -4,10 +4,11 @@
   </div>
 
   <div class="modern-dialog-body">
-    <ng-container *ngIf="!data.html; else htmlContent">{{ data.message }}</ng-container>
-    <ng-template #htmlContent>
+    @if (!data.html) {
+      {{ data.message }}
+    } @else {
       <span [innerHTML]="sanitizeHtml(data.message)"></span>
-    </ng-template>
+    }
   </div>
 
   <div class="modern-dialog-actions">

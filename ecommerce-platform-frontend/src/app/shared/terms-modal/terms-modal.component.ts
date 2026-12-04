@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Output} from '@angular/core';
+import {Component, EventEmitter, Output, ChangeDetectionStrategy} from '@angular/core';
 import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {MatIcon} from '@angular/material/icon';
 import {MatButton, MatIconButton} from '@angular/material/button';
@@ -13,6 +13,7 @@ import {MatDialogRef} from '@angular/material/dialog';
     MatButton,
     MatIconButton,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./terms-modal.component.scss']
 })
 export class TermsModalComponent {

@@ -1,7 +1,13 @@
 import {BrowserModule} from '@angular/platform-browser';
 import {NgModule} from '@angular/core';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {HTTP_INTERCEPTORS, HttpClient, HttpClientModule} from '@angular/common/http';
+import {
+  HTTP_INTERCEPTORS,
+  HttpClient,
+  provideHttpClient,
+  withFetch,
+  withInterceptorsFromDi,
+} from '@angular/common/http';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 
 import {AppComponent} from './app.component';
@@ -127,7 +133,6 @@ const myTooltipDefaults: MatTooltipDefaultOptions = {
     RouterModule,
     ReactiveFormsModule,
     FormsModule,
-    HttpClientModule,
     BrowserAnimationsModule,
     AppRoutingModule,
     MaterialModule,
@@ -159,6 +164,7 @@ const myTooltipDefaults: MatTooltipDefaultOptions = {
     MatAutocompleteTrigger,
   ],
   providers: [
+    provideHttpClient(withFetch(), withInterceptorsFromDi()),
     {
       provide: HTTP_INTERCEPTORS,
       useClass: AuthInterceptor,

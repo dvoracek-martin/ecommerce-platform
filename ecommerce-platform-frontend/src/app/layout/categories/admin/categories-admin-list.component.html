@@ -16,107 +16,116 @@
                 class="admin-search-input"
                 matInput
                 [placeholder]="'CATEGORIES.SEARCH_PLACEHOLDER' | translate">
-              <button
-                (click)="clearSearch()"
-                *ngIf="searchControl.value"
-                class="admin-clear-button"
-                mat-icon-button>
-                <mat-icon>close</mat-icon>
-              </button>
+                @if (searchControl.value) {
+                  <button
+                    (click)="clearSearch()"
+                    class="admin-clear-button"
+                    mat-icon-button>
+                    <mat-icon>close</mat-icon>
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div class="admin-search-checkbox-wrapper">
+              <mat-checkbox (change)="applyFilters()" [formControl]="activeSeControl" class="admin-active-checkbox">
+                {{ 'CATEGORIES.SHOW_ACTIVE' | translate }}
+              </mat-checkbox>
             </div>
           </div>
 
-          <div class="admin-search-checkbox-wrapper">
-            <mat-checkbox (change)="applyFilters()" [formControl]="activeSeControl" class="admin-active-checkbox">
-              {{ 'CATEGORIES.SHOW_ACTIVE' | translate }}
-            </mat-checkbox>
-          </div>
+          <button (click)="navigateToCreate()" class="admin-new-btn">
+            <mat-icon>add</mat-icon>
+            {{ 'CATEGORIES.ADMIN.NEW_TITLE' | translate }}
+          </button>
         </div>
+      </div>
+    </div>
 
-        <button (click)="navigateToCreate()" class="admin-new-btn">
-          <mat-icon>add</mat-icon>
-          {{ 'CATEGORIES.ADMIN.NEW_TITLE' | translate }}
+    @if (isLoading) {
+      <div class="loading-section">
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+        <div class="loading-text">{{ 'CATEGORIES.LOADING' | translate }}</div>
+      </div>
+    }
+
+    @if (error) {
+      <div class="error-section">
+        <mat-icon class="error-icon" color="warn">error_outline</mat-icon>
+        <div class="error-text">{{ error }}</div>
+        <button (click)="navigateHome()" color="warn" mat-stroked-button>
+          <mat-icon>arrow_back</mat-icon>
+          {{ 'COMMON.BACK_TO_HOME' | translate }}
         </button>
       </div>
-    </div>
-  </div>
+    }
 
-  <div *ngIf="isLoading" class="loading-section">
-    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
-    <div class="loading-text">{{ 'CATEGORIES.LOADING' | translate }}</div>
-  </div>
+    @if (!isLoading && !error && filteredCategories.length === 0) {
+      <div class="no-categories-section">
+        <div class="no-categories-text">{{ 'CATEGORIES.NO_CATEGORIES' | translate }}</div>
+      </div>
+    }
 
-  <div *ngIf="error" class="error-section">
-    <mat-icon class="error-icon" color="warn">error_outline</mat-icon>
-    <div class="error-text">{{ error }}</div>
-    <button (click)="navigateHome()" color="warn" mat-stroked-button>
-      <mat-icon>arrow_back</mat-icon>
-      {{ 'COMMON.BACK_TO_HOME' | translate }}
-    </button>
-  </div>
-
-  <div *ngIf="!isLoading && !error && filteredCategories.length === 0" class="no-categories-section">
-    <div class="no-categories-text">{{ 'CATEGORIES.NO_CATEGORIES' | translate }}</div>
-  </div>
-
-  <div *ngIf="!isLoading && !error && filteredCategories.length > 0" class="categories-grid">
-    <div
-      *ngFor="let category of filteredCategories; let categoryIndex = index; trackBy: trackById"
-      class="category-card"
-    >
-      <div (click)="navigateToUpdate(category.id)" class="card-link">
-        <ng-container *ngIf="category.media?.length; else noMedia">
-          <!-- Use the Card Gallery Component -->
-          <app-card-gallery
-            [item]="category"
-            [itemIndex]="categoryIndex"
-            [activeSlideIndex]="activeSlideIndices[categoryIndex]"
-            [showActions]="false"
-            [aspectRatio]="'4/5'"
-            (slideChange)="setActiveSlide($event.index, $event.slideIndex)"
-            (itemClick)="navigateToUpdate(category.id)">
-          </app-card-gallery>
-        </ng-container>
-        <ng-template #noMedia>
-          <div class="no-media">{{ 'CATEGORIES.NO_MEDIA' | translate }}</div>
-        </ng-template>
-
-        <div class="category-details">
-          <div class="category-header">
-            <h2 class="category-name">{{ category.translatedName }}</h2>
-            <div class="category-status" [class.active]="category.active" [class.inactive]="!category.active">
-              <mat-icon>{{ category.active ? 'check_circle' : 'cancel' }}</mat-icon>
-              {{ category.active ? ('COMMON.ACTIVE' | translate) : ('COMMON.INACTIVE' | translate) }}
+    @if (!isLoading && !error && filteredCategories.length > 0) {
+      <div class="categories-grid">
+        @for (category of filteredCategories; track trackById(categoryIndex, category); let categoryIndex = $index) {
+          <div
+            class="category-card"
+            >
+            <div (click)="navigateToUpdate(category.id)" class="card-link">
+              @if (category.media?.length) {
+                <!-- Use the Card Gallery Component -->
+                <app-card-gallery
+                  [item]="category"
+                  [itemIndex]="categoryIndex"
+                  [activeSlideIndex]="activeSlideIndices[categoryIndex]"
+                  [showActions]="false"
+                  [aspectRatio]="'4/5'"
+                  (slideChange)="setActiveSlide($event.index, $event.slideIndex)"
+                  (itemClick)="navigateToUpdate(category.id)">
+                </app-card-gallery>
+              } @else {
+                <div class="no-media">{{ 'CATEGORIES.NO_MEDIA' | translate }}</div>
+              }
+              <div class="category-details">
+                <div class="category-header">
+                  <h2 class="category-name">{{ category.translatedName }}</h2>
+                  <div class="category-status" [class.active]="category.active" [class.inactive]="!category.active">
+                    <mat-icon>{{ category.active ? 'check_circle' : 'cancel' }}</mat-icon>
+                    {{ category.active ? ('COMMON.ACTIVE' | translate) : ('COMMON.INACTIVE' | translate) }}
+                  </div>
+                </div>
+                <p class="category-description">{{ category.translatedDescription }}</p>
+              </div>
+            </div>
+            <div class="bottom-box">
+              @if (category.responseTagDTOS?.length) {
+                <div class="tags-section">
+                  <div class="tags-container">
+                    @for (tag of category.responseTagDTOS; track tag) {
+                      <app-tag-badge
+                        [tag]="tag"
+                        (tagClicked)="onTagClick($event)">
+                      </app-tag-badge>
+                    }
+                  </div>
+                </div>
+              }
+              <div class="bottom-box">
+                <div class="category-actions">
+                  <button
+                    (click)="$event.stopPropagation(); openDeleteDialog(category.id)"
+                    class="btn-delete"
+                    mat-icon-button
+                    [matTooltip]="'COMMON.DELETE' | translate"
+                    >
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
-
-          <p class="category-description">{{ category.translatedDescription }}</p>
-        </div>
+        }
       </div>
-
-      <div class="bottom-box">
-        <div class="tags-section" *ngIf="category.responseTagDTOS?.length">
-          <div class="tags-container">
-            <app-tag-badge
-              *ngFor="let tag of category.responseTagDTOS"
-              [tag]="tag"
-              (tagClicked)="onTagClick($event)">
-            </app-tag-badge>
-          </div>
-        </div>
-        <div class="bottom-box">
-          <div class="category-actions">
-            <button
-              (click)="$event.stopPropagation(); openDeleteDialog(category.id)"
-              class="btn-delete"
-              mat-icon-button
-              [matTooltip]="'COMMON.DELETE' | translate"
-            >
-              <mat-icon>delete</mat-icon>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+    }
   </div>
-</div>

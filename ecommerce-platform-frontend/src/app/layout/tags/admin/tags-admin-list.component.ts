@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -17,6 +17,7 @@ import { UpdateTagDTO } from '../../../dto/tag/update-tag-dto';
   selector: 'app-tags-admin-list',
   templateUrl: './tags-admin-list.component.html',
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./tags-admin-list.component.scss']
 })
 export class TagsAdminListComponent implements OnInit, OnDestroy {

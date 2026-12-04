@@ -1,0 +1,36 @@
+name: Frontend dependency audit
+
+on:
+  pull_request:
+    paths:
+      - "ecommerce-platform-frontend/package.json"
+      - "ecommerce-platform-frontend/package-lock.json"
+      - ".github/dependabot.yml"
+      - ".github/workflows/frontend-security-audit.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "ecommerce-platform-frontend/package.json"
+      - "ecommerce-platform-frontend/package-lock.json"
+      - ".github/dependabot.yml"
+      - ".github/workflows/frontend-security-audit.yml"
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Audit frontend dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check for high and critical vulnerabilities
+        working-directory: ecommerce-platform-frontend
+        run: npm audit --audit-level=high

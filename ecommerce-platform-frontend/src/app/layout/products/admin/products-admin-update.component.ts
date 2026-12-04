@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {CdkDragDrop, moveItemInArray} from '@angular/cdk/drag-drop';
@@ -26,6 +26,7 @@ import {UpdateProductDTO} from '../../../dto/product/update-product-dto';
   selector: 'app-products-admin-update',
   templateUrl: './products-admin-update.component.html',
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./products-admin-update.component.scss']
 })
 export class ProductsAdminUpdateComponent implements OnInit, OnDestroy {

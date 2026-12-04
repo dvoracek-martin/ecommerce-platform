@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {CdkDragDrop, moveItemInArray} from '@angular/cdk/drag-drop';
 import {Router} from '@angular/router';
@@ -23,6 +23,7 @@ import {MediaDTO} from '../../../dto/media/media-dto';
   selector: 'app-products-admin-create',
   templateUrl: './products-admin-create.component.html',
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./products-admin-create.component.scss']
 })
 export class ProductsAdminCreateComponent implements OnInit, OnDestroy {

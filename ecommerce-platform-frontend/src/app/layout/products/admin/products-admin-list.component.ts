@@ -1,4 +1,4 @@
-import {Component, Inject, OnDestroy, OnInit, PLATFORM_ID} from '@angular/core';
+import {Component, Inject, OnDestroy, OnInit, PLATFORM_ID, ChangeDetectionStrategy} from '@angular/core';
 import {isPlatformBrowser} from '@angular/common';
 import {Router} from '@angular/router';
 import {MatDialog} from '@angular/material/dialog';
@@ -17,6 +17,7 @@ import {TranslateService} from '@ngx-translate/core';
   selector: 'app-products-admin-list',
   templateUrl: './products-admin-list.component.html',
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./products-admin-list.component.scss']
 })
 export class ProductsAdminListComponent implements OnInit, OnDestroy {

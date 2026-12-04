@@ -16,108 +16,118 @@
                 class="admin-search-input"
                 matInput
                 [placeholder]="'PRODUCTS.SEARCH_PLACEHOLDER' | translate">
-              <button
-                (click)="clearSearch()"
-                *ngIf="searchControl.value"
-                class="admin-clear-button"
-                mat-icon-button>
-                <mat-icon>close</mat-icon>
-              </button>
+                @if (searchControl.value) {
+                  <button
+                    (click)="clearSearch()"
+                    class="admin-clear-button"
+                    mat-icon-button>
+                    <mat-icon>close</mat-icon>
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div class="admin-search-checkbox-wrapper">
+              <mat-checkbox (change)="applyFilters()" [formControl]="activeSeControl" class="admin-active-checkbox">
+                {{ 'PRODUCTS.SHOW_ACTIVE' | translate }}
+              </mat-checkbox>
             </div>
           </div>
 
-          <div class="admin-search-checkbox-wrapper">
-            <mat-checkbox (change)="applyFilters()" [formControl]="activeSeControl" class="admin-active-checkbox">
-              {{ 'PRODUCTS.SHOW_ACTIVE' | translate }}
-            </mat-checkbox>
-          </div>
+          <button (click)="navigateToCreate()" class="admin-new-btn">
+            <mat-icon>add</mat-icon>
+            {{ 'PRODUCTS.ADMIN.NEW_TITLE' | translate }}
+          </button>
         </div>
+      </div>
+    </div>
 
-        <button (click)="navigateToCreate()" class="admin-new-btn">
-          <mat-icon>add</mat-icon>
-          {{ 'PRODUCTS.ADMIN.NEW_TITLE' | translate }}
+    @if (isLoading) {
+      <div class="loading-section">
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+        <div class="loading-text">{{ 'PRODUCTS.LOADING' | translate }}</div>
+      </div>
+    }
+
+    @if (error) {
+      <div class="error-section">
+        <mat-icon class="error-icon" color="warn">error_outline</mat-icon>
+        <div class="error-text">{{ error }}</div>
+        <button (click)="navigateHome()" color="warn" mat-stroked-button>
+          <mat-icon>arrow_back</mat-icon>
+          {{ 'COMMON.BACK_TO_HOME' | translate }}
         </button>
       </div>
-    </div>
-  </div>
+    }
 
-  <div *ngIf="isLoading" class="loading-section">
-    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
-    <div class="loading-text">{{ 'PRODUCTS.LOADING' | translate }}</div>
-  </div>
-
-  <div *ngIf="error" class="error-section">
-    <mat-icon class="error-icon" color="warn">error_outline</mat-icon>
-    <div class="error-text">{{ error }}</div>
-    <button (click)="navigateHome()" color="warn" mat-stroked-button>
-      <mat-icon>arrow_back</mat-icon>
-      {{ 'COMMON.BACK_TO_HOME' | translate }}
-    </button>
-  </div>
-
-  <div *ngIf="!isLoading && !error && filteredProducts.length === 0" class="no-products-section">
-    <div class="no-products-text">{{ 'PRODUCTS.NO_PRODUCTS' | translate }}</div>
-  </div>
-  <div *ngIf="!isLoading && !error && filteredProducts.length > 0" class="products-grid">
-    <div *ngFor="let product of filteredProducts; let productIndex = index; trackBy: trackById"
-         class="product-card">
-      <div class="card-link">
-        <ng-container *ngIf="product.media?.length; else noMedia">
-          <!-- Use the Card Gallery Component -->
-          <app-card-gallery
-            [item]="product"
-            [itemIndex]="productIndex"
-            [activeSlideIndex]="activeSlideIndices[productIndex]"
-            [showActions]="false"
-            [aspectRatio]="'4/5'"
-            (slideChange)="setActiveSlide($event.index, $event.slideIndex)"
-            (itemClick)="navigateToUpdate(product.id)">
-          </app-card-gallery>
-        </ng-container>
-        <ng-template #noMedia>
-          <div class="no-media">{{ 'PRODUCTS.NO_MEDIA' | translate }}</div>
-        </ng-template>
-
-        <div class="product-details" (click)="navigateToUpdate(product.id)">
-          <div class="product-header">
-            <h2 class="product-name">{{ product.translatedName }}</h2>
-            <div class="product-status" [class.active]="product.active" [class.inactive]="!product.active">
-              <mat-icon>{{ product.active ? 'check_circle' : 'cancel' }}</mat-icon>
-              {{ product.active ? ('COMMON.ACTIVE' | translate) : ('COMMON.INACTIVE' | translate) }}
+    @if (!isLoading && !error && filteredProducts.length === 0) {
+      <div class="no-products-section">
+        <div class="no-products-text">{{ 'PRODUCTS.NO_PRODUCTS' | translate }}</div>
+      </div>
+    }
+    @if (!isLoading && !error && filteredProducts.length > 0) {
+      <div class="products-grid">
+        @for (product of filteredProducts; track trackById(productIndex, product); let productIndex = $index) {
+          <div
+            class="product-card">
+            <div class="card-link">
+              @if (product.media?.length) {
+                <!-- Use the Card Gallery Component -->
+                <app-card-gallery
+                  [item]="product"
+                  [itemIndex]="productIndex"
+                  [activeSlideIndex]="activeSlideIndices[productIndex]"
+                  [showActions]="false"
+                  [aspectRatio]="'4/5'"
+                  (slideChange)="setActiveSlide($event.index, $event.slideIndex)"
+                  (itemClick)="navigateToUpdate(product.id)">
+                </app-card-gallery>
+              } @else {
+                <div class="no-media">{{ 'PRODUCTS.NO_MEDIA' | translate }}</div>
+              }
+              <div class="product-details" (click)="navigateToUpdate(product.id)">
+                <div class="product-header">
+                  <h2 class="product-name">{{ product.translatedName }}</h2>
+                  <div class="product-status" [class.active]="product.active" [class.inactive]="!product.active">
+                    <mat-icon>{{ product.active ? 'check_circle' : 'cancel' }}</mat-icon>
+                    {{ product.active ? ('COMMON.ACTIVE' | translate) : ('COMMON.INACTIVE' | translate) }}
+                  </div>
+                </div>
+                <p class="product-description">{{ product.translatedDescription }}</p>
+              </div>
+            </div>
+            <div class="bottom-box">
+              @if (product.responseTagDTOS?.length) {
+                <div class="tags-section">
+                  <div class="tags-container">
+                    @for (tag of product.responseTagDTOS; track tag) {
+                      <app-tag-badge
+                        [tag]="tag"
+                        (tagClicked)="onTagClick($event)">
+                      </app-tag-badge>
+                    }
+                  </div>
+                </div>
+              }
+              <div class="bottom-box">
+                <div class="product-actions">
+                  <div class="price-section">
+                    <span class="price-label">{{ 'PRODUCTS.PRICE' | translate }}:</span>
+                    <span class="price">{{ product.price | swissCurrency }}</span>
+                  </div>
+                  <button
+                    (click)="$event.stopPropagation(); openDeleteDialog(product.id)"
+                    class="btn-delete"
+                    mat-icon-button
+                    [matTooltip]="'COMMON.DELETE' | translate"
+                    >
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
-
-          <p class="product-description">{{ product.translatedDescription }}</p>
-        </div>
+        }
       </div>
-
-      <div class="bottom-box">
-        <div class="tags-section" *ngIf="product.responseTagDTOS?.length">
-          <div class="tags-container">
-            <app-tag-badge
-              *ngFor="let tag of product.responseTagDTOS"
-              [tag]="tag"
-              (tagClicked)="onTagClick($event)">
-            </app-tag-badge>
-          </div>
-        </div>
-        <div class="bottom-box">
-          <div class="product-actions">
-            <div class="price-section">
-              <span class="price-label">{{ 'PRODUCTS.PRICE' | translate }}:</span>
-              <span class="price">{{ product.price | swissCurrency }}</span>
-            </div>
-            <button
-              (click)="$event.stopPropagation(); openDeleteDialog(product.id)"
-              class="btn-delete"
-              mat-icon-button
-              [matTooltip]="'COMMON.DELETE' | translate"
-            >
-              <mat-icon>delete</mat-icon>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+    }
   </div>
-</div>

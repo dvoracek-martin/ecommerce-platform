@@ -1,119 +1,135 @@
 <div class="registration-container">
   <!-- Success Message after Registration -->
-  <div *ngIf="registrationComplete" class="registration-success">
-    <div class="success-content">
-      <mat-icon class="success-icon">mark_email_read</mat-icon>
-      <h2 class="success-title">{{ 'USER_REGISTRATION.ACTIVATION_EMAIL_SENT' | translate }}</h2>
-      <p class="success-message">{{ 'USER_REGISTRATION.CHECK_EMAIL_FOR_ACTIVATION' | translate }}</p>
-      <div class="success-actions">
-        <button
-          class="btn-outline"
-          (click)="navigateToHome()"
-          mat-stroked-button>
-          <mat-icon>home</mat-icon>
-          {{ 'USER_REGISTRATION.GO_TO_HOME' | translate }}
-        </button>
+  @if (registrationComplete) {
+    <div class="registration-success">
+      <div class="success-content">
+        <mat-icon class="success-icon">mark_email_read</mat-icon>
+        <h2 class="success-title">{{ 'USER_REGISTRATION.ACTIVATION_EMAIL_SENT' | translate }}</h2>
+        <p class="success-message">{{ 'USER_REGISTRATION.CHECK_EMAIL_FOR_ACTIVATION' | translate }}</p>
+        <div class="success-actions">
+          <button
+            class="btn-outline"
+            (click)="navigateToHome()"
+            mat-stroked-button>
+            <mat-icon>home</mat-icon>
+            {{ 'USER_REGISTRATION.GO_TO_HOME' | translate }}
+          </button>
+        </div>
       </div>
     </div>
-  </div>
+  }
 
   <!-- Registration Form (hidden after success) -->
-  <form *ngIf="!registrationComplete" (ngSubmit)="onSubmit()" [formGroup]="registrationForm" class="registration-form">
-    <!-- Email Field -->
-    <mat-form-field appearance="outline" class="form-field-minimal">
-      <mat-label>{{ 'USER_REGISTRATION.EMAIL' | translate }}</mat-label>
-      <input
-        [placeholder]="'LOGIN.ENTER_EMAIL' | translate"
-        formControlName="email"
-        matInput
-        type="email">
-      <mat-icon matSuffix>email</mat-icon>
-      <mat-error *ngIf="registrationForm.get('email')?.hasError('required')">
-        {{ 'USER_REGISTRATION.EMAIL_REQUIRED' | translate }}
-      </mat-error>
-      <mat-error *ngIf="registrationForm.get('email')?.hasError('email') || registrationForm.get('email')?.hasError('pattern')">
-        {{ 'USER_REGISTRATION.EMAIL_INVALID' | translate }}
-      </mat-error>
-    </mat-form-field>
-
-    <!-- Password Field -->
-    <mat-form-field appearance="outline" class="form-field-minimal">
-      <mat-label>{{ 'USER_REGISTRATION.PASSWORD' | translate }}</mat-label>
-      <input
-        [placeholder]="'LOGIN.ENTER_PASSWORD' | translate"
-        formControlName="password"
-        matInput
-        [type]="hidePassword ? 'password' : 'text'"
-        (input)="checkPasswordStrength()">
-      <button
-        mat-icon-button
-        matSuffix
-        (click)="hidePassword = !hidePassword"
-        type="button">
-        <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
-      </button>
-      <mat-error *ngIf="registrationForm.get('password')?.hasError('required')">
-        {{ 'USER_REGISTRATION.PASSWORD_REQUIRED' | translate }}
-      </mat-error>
-      <mat-error *ngIf="registrationForm.get('password')?.hasError('minlength')">
-        {{ 'USER_REGISTRATION.PASSWORD_MINLENGTH' | translate }}
-      </mat-error>
-    </mat-form-field>
-
-    <!-- Password Strength Indicator -->
-    <div class="password-strength" *ngIf="registrationForm.get('password')?.value">
-      <div class="strength-bars">
-        <div class="strength-bar" [class]="getStrengthClass(1)"></div>
-        <div class="strength-bar" [class]="getStrengthClass(2)"></div>
-        <div class="strength-bar" [class]="getStrengthClass(3)"></div>
-        <div class="strength-bar" [class]="getStrengthClass(4)"></div>
+  @if (!registrationComplete) {
+    <form (ngSubmit)="onSubmit()" [formGroup]="registrationForm" class="registration-form">
+      <!-- Email Field -->
+      <mat-form-field appearance="outline" class="form-field-minimal">
+        <mat-label>{{ 'USER_REGISTRATION.EMAIL' | translate }}</mat-label>
+        <input
+          [placeholder]="'LOGIN.ENTER_EMAIL' | translate"
+          formControlName="email"
+          matInput
+          type="email">
+          <mat-icon matSuffix>email</mat-icon>
+          @if (registrationForm.get('email')?.hasError('required')) {
+            <mat-error>
+              {{ 'USER_REGISTRATION.EMAIL_REQUIRED' | translate }}
+            </mat-error>
+          }
+          @if (registrationForm.get('email')?.hasError('email') || registrationForm.get('email')?.hasError('pattern')) {
+            <mat-error>
+              {{ 'USER_REGISTRATION.EMAIL_INVALID' | translate }}
+            </mat-error>
+          }
+        </mat-form-field>
+        <!-- Password Field -->
+        <mat-form-field appearance="outline" class="form-field-minimal">
+          <mat-label>{{ 'USER_REGISTRATION.PASSWORD' | translate }}</mat-label>
+          <input
+            [placeholder]="'LOGIN.ENTER_PASSWORD' | translate"
+            formControlName="password"
+            matInput
+            [type]="hidePassword ? 'password' : 'text'"
+            (input)="checkPasswordStrength()">
+            <button
+              mat-icon-button
+              matSuffix
+              (click)="hidePassword = !hidePassword"
+              type="button">
+              <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            @if (registrationForm.get('password')?.hasError('required')) {
+              <mat-error>
+                {{ 'USER_REGISTRATION.PASSWORD_REQUIRED' | translate }}
+              </mat-error>
+            }
+            @if (registrationForm.get('password')?.hasError('minlength')) {
+              <mat-error>
+                {{ 'USER_REGISTRATION.PASSWORD_MINLENGTH' | translate }}
+              </mat-error>
+            }
+          </mat-form-field>
+          <!-- Password Strength Indicator -->
+          @if (registrationForm.get('password')?.value) {
+            <div class="password-strength">
+              <div class="strength-bars">
+                <div class="strength-bar" [class]="getStrengthClass(1)"></div>
+                <div class="strength-bar" [class]="getStrengthClass(2)"></div>
+                <div class="strength-bar" [class]="getStrengthClass(3)"></div>
+                <div class="strength-bar" [class]="getStrengthClass(4)"></div>
+              </div>
+              <div class="strength-text" [class]="passwordStrength?.class">
+                {{ $safeNavigationMigration(passwordStrength?.text) | translate }}
+              </div>
+            </div>
+          }
+          <!-- Confirm Password Field -->
+          <mat-form-field appearance="outline" class="form-field-minimal">
+            <mat-label>{{ 'USER_REGISTRATION.CONFIRM_PASSWORD' | translate }}</mat-label>
+            <input
+              [placeholder]="'LOGIN.ENTER_PASSWORD' | translate"
+              formControlName="confirmPassword"
+              matInput
+              [type]="hideConfirmPassword ? 'password' : 'text'">
+              <button
+                mat-icon-button
+                matSuffix
+                (click)="hideConfirmPassword = !hideConfirmPassword"
+                type="button">
+                <mat-icon>{{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+              </button>
+              @if (registrationForm.get('confirmPassword')?.hasError('required')) {
+                <mat-error>
+                  {{ 'USER_REGISTRATION.PASSWORD_REQUIRED' | translate }}
+                </mat-error>
+              }
+              @if (registrationForm.hasError('mismatch') && registrationForm.get('confirmPassword')?.dirty) {
+                <mat-error>
+                  {{ 'USER_REGISTRATION.PASSWORDS_MISMATCH' | translate }}
+                </mat-error>
+              }
+            </mat-form-field>
+            <!-- Submit Button -->
+            <button
+              [disabled]="saving || registrationForm.invalid"
+              class="save-btn"
+              type="submit">
+              <div class="btn-content">
+                @if (!saving) {
+                  <mat-icon class="btn-icon">how_to_reg</mat-icon>
+                }
+                <span class="btn-text">
+                  {{ saving ? ('COMMON.SAVING' | translate) : ('USER_REGISTRATION.REGISTER' | translate) }}
+                </span>
+              </div>
+            </button>
+            <!-- Progress Bar -->
+            @if (saving) {
+              <mat-progress-bar
+                class="register-progress"
+                mode="indeterminate">
+              </mat-progress-bar>
+            }
+          </form>
+        }
       </div>
-      <div class="strength-text" [class]="passwordStrength?.class">
-        {{ passwordStrength?.text | translate }}
-      </div>
-    </div>
-
-    <!-- Confirm Password Field -->
-    <mat-form-field appearance="outline" class="form-field-minimal">
-      <mat-label>{{ 'USER_REGISTRATION.CONFIRM_PASSWORD' | translate }}</mat-label>
-      <input
-        [placeholder]="'LOGIN.ENTER_PASSWORD' | translate"
-        formControlName="confirmPassword"
-        matInput
-        [type]="hideConfirmPassword ? 'password' : 'text'">
-      <button
-        mat-icon-button
-        matSuffix
-        (click)="hideConfirmPassword = !hideConfirmPassword"
-        type="button">
-        <mat-icon>{{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
-      </button>
-      <mat-error *ngIf="registrationForm.get('confirmPassword')?.hasError('required')">
-        {{ 'USER_REGISTRATION.PASSWORD_REQUIRED' | translate }}
-      </mat-error>
-      <mat-error *ngIf="registrationForm.hasError('mismatch') && registrationForm.get('confirmPassword')?.dirty">
-        {{ 'USER_REGISTRATION.PASSWORDS_MISMATCH' | translate }}
-      </mat-error>
-    </mat-form-field>
-
-    <!-- Submit Button -->
-    <button
-      [disabled]="saving || registrationForm.invalid"
-      class="save-btn"
-      type="submit">
-      <div class="btn-content">
-        <mat-icon *ngIf="!saving" class="btn-icon">how_to_reg</mat-icon>
-        <span class="btn-text">
-          {{ saving ? ('COMMON.SAVING' | translate) : ('USER_REGISTRATION.REGISTER' | translate) }}
-        </span>
-      </div>
-    </button>
-
-    <!-- Progress Bar -->
-    <mat-progress-bar
-      *ngIf="saving"
-      class="register-progress"
-      mode="indeterminate">
-    </mat-progress-bar>
-  </form>
-</div>
