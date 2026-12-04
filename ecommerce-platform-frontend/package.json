@@ -31,7 +31,7 @@
     "jwt-decode": "^4.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
-    "unicode-emoji": "^2.6.0",
+    "unicode-emoji": "^2.8.0",
     "zone.js": "~0.15.0"
   },
   "devDependencies": {
