@@ -51,6 +51,7 @@ Avoid
 * overly clever solutions
 
 Keep source and test files focused and cohesive. Split large files into responsibility-based modules before they become difficult to maintain, and respect repository file-size limits.
+When splitting, preserve behavior, public APIs, and test discovery; do not use arbitrary boundaries or move content solely to evade applicable limits.
 
 ---
 
