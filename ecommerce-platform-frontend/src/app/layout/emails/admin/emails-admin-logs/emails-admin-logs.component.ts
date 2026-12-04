@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewChild, OnDestroy, AfterViewInit, ViewEncapsulation} from '@angular/core';
+import {Component, OnInit, ViewChild, OnDestroy, AfterViewInit, ViewEncapsulation, ChangeDetectionStrategy} from '@angular/core';
 import { Router } from '@angular/router';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatPaginator } from '@angular/material/paginator';
@@ -18,6 +18,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   templateUrl: './emails-admin-logs.component.html',
   standalone: false,
   styleUrls: ['./emails-admin-logs.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None, // Add this line
 })
 export class EmailAdminLogsComponent implements OnInit, AfterViewInit, OnDestroy {

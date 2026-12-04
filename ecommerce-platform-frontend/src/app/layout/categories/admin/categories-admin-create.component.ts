@@ -1,5 +1,5 @@
 // src/app/components/categories-admin-create/categories-admin-create.component.ts
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { Router } from '@angular/router';
@@ -22,6 +22,7 @@ import {TranslateService} from '@ngx-translate/core';
   selector: 'app-categories-admin-create',
   templateUrl: './categories-admin-create.component.html',
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./categories-admin-create.component.scss']
 })
 export class CategoriesAdminCreateComponent implements OnInit, OnDestroy {

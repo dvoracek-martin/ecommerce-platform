@@ -1,15 +1,15 @@
-import { Component, Input, Output, EventEmitter, HostListener } from '@angular/core';
+import { Component, Input, Output, EventEmitter, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import {ResponseProductDTO} from '../../../dto/product/response-product-dto';
-import {NgForOf, NgIf} from '@angular/common';
+
 import {MatIcon} from '@angular/material/icon';
 
 @Component({
   selector: 'app-fullscreen-gallery',
   templateUrl: './full-screen-gallery.component.html',
   imports: [
-    NgIf,
     MatIcon
-  ],
+],
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./full-screen-gallery.component.scss']
 })
 export class FullscreenGalleryComponent {

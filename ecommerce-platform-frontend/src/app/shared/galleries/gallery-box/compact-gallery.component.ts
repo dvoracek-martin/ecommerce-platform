@@ -1,18 +1,17 @@
-import { Component, Input, Output, EventEmitter, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ResponseProductDTO } from '../../../dto/product/response-product-dto';
 import {MatIcon} from '@angular/material/icon';
 import {TranslatePipe} from '@ngx-translate/core';
-import {NgForOf, NgIf} from '@angular/common';
+
 
 @Component({
   selector: 'app-compact-gallery',
   templateUrl: './compact-gallery.component.html',
   imports: [
     MatIcon,
-    TranslatePipe,
-    NgIf,
-    NgForOf
-  ],
+    TranslatePipe
+],
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./compact-gallery.component.scss']
 })
 export class CompactGalleryComponent {

@@ -9,198 +9,213 @@
       </div>
     </div>
 
-    <form *ngIf="formInitialized && categoryForm"
-          (ngSubmit)="onSave()"
-          [formGroup]="categoryForm"
-          class="form-and-media-wrapper"
-          id="categoryForm">
-
-      <div class="form-content">
-        <mat-progress-bar *ngIf="saving" class="admin-save-progress" mode="indeterminate"></mat-progress-bar>
-
-        <!-- BASIC INFO -->
-        <div class="form-section">
-          <h3 class="section-subtitle">
-            <mat-icon>info</mat-icon>
-            {{ 'CATEGORIES.ADMIN.BASIC_INFO' | translate }}
-          </h3>
-
-          <!-- TABS CONTAINER -->
-          <mat-error *ngIf="usedLocales.length === 0">
-            {{ 'CONFIGURATION.SELECT_DEFAULT_LANGUAGE' | translate }}
-          </mat-error>
-          <mat-tab-group *ngIf="usedLocales.length > 0" class="locale-tabs">
-            <mat-tab *ngFor="let locale of usedLocales" [label]="locale.translatedName">
-              <div class="tab-content">
-                <div class="form-row">
-                  <mat-form-field appearance="outline" class="form-field full-width">
-                    <mat-label>{{ 'CATEGORIES.ADMIN.NAME' | translate }}</mat-label>
-                    <input matInput
-                           [formControlName]="'name_' + locale.languageCode + '_' + locale.regionCode"
-                           [placeholder]="'CATEGORIES.ADMIN.NAME_PLACEHOLDER' | translate">
-                    <mat-error
-                      *ngIf="categoryForm.get('name_' + locale.languageCode + '_' + locale.regionCode)?.hasError('required')">
-                      {{ 'VALIDATION.REQUIRED' | translate }}
-                    </mat-error>
-                  </mat-form-field>
-                </div>
-
-                <div class="form-row">
-                  <mat-form-field appearance="outline" class="form-field full-width">
-                    <mat-label>{{ 'CATEGORIES.ADMIN.DESCRIPTION' | translate }}</mat-label>
-                    <textarea matInput
+    @if (formInitialized && categoryForm) {
+      <form
+        (ngSubmit)="onSave()"
+        [formGroup]="categoryForm"
+        class="form-and-media-wrapper"
+        id="categoryForm">
+        <div class="form-content">
+          @if (saving) {
+            <mat-progress-bar class="admin-save-progress" mode="indeterminate"></mat-progress-bar>
+          }
+          <!-- BASIC INFO -->
+          <div class="form-section">
+            <h3 class="section-subtitle">
+              <mat-icon>info</mat-icon>
+              {{ 'CATEGORIES.ADMIN.BASIC_INFO' | translate }}
+            </h3>
+            <!-- TABS CONTAINER -->
+            @if (usedLocales.length === 0) {
+              <mat-error>
+                {{ 'CONFIGURATION.SELECT_DEFAULT_LANGUAGE' | translate }}
+              </mat-error>
+            }
+            @if (usedLocales.length > 0) {
+              <mat-tab-group class="locale-tabs">
+                @for (locale of usedLocales; track locale) {
+                  <mat-tab [label]="locale.translatedName">
+                    <div class="tab-content">
+                      <div class="form-row">
+                        <mat-form-field appearance="outline" class="form-field full-width">
+                          <mat-label>{{ 'CATEGORIES.ADMIN.NAME' | translate }}</mat-label>
+                          <input matInput
+                            [formControlName]="'name_' + locale.languageCode + '_' + locale.regionCode"
+                            [placeholder]="'CATEGORIES.ADMIN.NAME_PLACEHOLDER' | translate">
+                            @if (categoryForm.get('name_' + locale.languageCode + '_' + locale.regionCode)?.hasError('required')) {
+                              <mat-error
+                                >
+                                {{ 'VALIDATION.REQUIRED' | translate }}
+                              </mat-error>
+                            }
+                          </mat-form-field>
+                        </div>
+                        <div class="form-row">
+                          <mat-form-field appearance="outline" class="form-field full-width">
+                            <mat-label>{{ 'CATEGORIES.ADMIN.DESCRIPTION' | translate }}</mat-label>
+                            <textarea matInput
                               rows="4"
                               [formControlName]="'description_' + locale.languageCode + '_' + locale.regionCode"
-                              [placeholder]="'CATEGORIES.ADMIN.DESCRIPTION_PLACEHOLDER' | translate"></textarea>
-                  </mat-form-field>
-                </div>
-
+                            [placeholder]="'CATEGORIES.ADMIN.DESCRIPTION_PLACEHOLDER' | translate"></textarea>
+                          </mat-form-field>
+                        </div>
+                        <div class="form-row">
+                          <mat-form-field appearance="outline" class="form-field full-width">
+                            <mat-label>{{ 'PRODUCTS.URL' | translate }}</mat-label>
+                            <input matInput
+                              [formControlName]="'url_' + locale.languageCode + '_' + locale.regionCode"
+                              [placeholder]="'PRODUCTS.URL_PLACEHOLDER' | translate">
+                              @if (categoryForm.get('url_' + locale.languageCode + '_' + locale.regionCode)?.hasError('required')) {
+                                <mat-error
+                                  >
+                                  {{ 'VALIDATION.REQUIRED' | translate }}
+                                </mat-error>
+                              }
+                            </mat-form-field>
+                          </div>
+                        </div>
+                      </mat-tab>
+                    }
+                  </mat-tab-group>
+                }
                 <div class="form-row">
-                  <mat-form-field appearance="outline" class="form-field full-width">
-                    <mat-label>{{ 'PRODUCTS.URL' | translate }}</mat-label>
-                    <input matInput
-                           [formControlName]="'url_' + locale.languageCode + '_' + locale.regionCode"
-                           [placeholder]="'PRODUCTS.URL_PLACEHOLDER' | translate">
-                    <mat-error
-                      *ngIf="categoryForm.get('url_' + locale.languageCode + '_' + locale.regionCode)?.hasError('required')">
-                      {{ 'VALIDATION.REQUIRED' | translate }}
-                    </mat-error>
-                  </mat-form-field>
+                  <mat-form-field appearance="outline" class="form-field">
+                    <mat-label>{{ 'CATEGORIES.PRIORITY' | translate }}</mat-label>
+                    <input formControlName="priority" matInput type="number"
+                      [placeholder]="'CATEGORIES.PRIORITY_PLACEHOLDER' | translate" required>
+                      @if (categoryForm.get('priority')?.hasError('required')) {
+                        <mat-error>
+                          {{ 'VALIDATION.REQUIRED' | translate }}
+                        </mat-error>
+                      }
+                      @if (categoryForm.get('priority')?.hasError('min')) {
+                        <mat-error>
+                          {{ 'VALIDATION.MIN' | translate }}: 0
+                        </mat-error>
+                      }
+                    </mat-form-field>
+                  </div>
+                  <div class="form-row checkboxes-row">
+                    <div class="checkbox-group">
+                      <mat-checkbox class="admin-active-checkbox-wrapper" formControlName="active">
+                        {{ 'CATEGORIES.ACTIVE' | translate }}
+                      </mat-checkbox>
+                    </div>
+                    <div class="checkbox-group">
+                      <mat-checkbox class="admin-mixable-checkbox-wrapper" formControlName="mixable">
+                        {{ 'CATEGORIES.MIXABLE' | translate }}
+                      </mat-checkbox>
+                    </div>
+                  </div>
+                </div>
+                <!-- TAGS -->
+                <div class="form-section">
+                  <h3 class="section-subtitle">
+                    <mat-icon>label</mat-icon>
+                    {{ 'CATEGORIES.ADMIN.TAGS' | translate }}
+                  </h3>
+                  <div class="form-row">
+                    <mat-form-field appearance="outline" class="form-field full-width">
+                      <mat-label>{{ 'CATEGORIES.ADMIN.SELECT_TAGS' | translate }}</mat-label>
+                      <mat-select formControlName="tagIds" multiple>
+                        @for (t of allTags; track t) {
+                          <mat-option [value]="t.id">
+                            {{ t.translatedName }}
+                          </mat-option>
+                        }
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
                 </div>
               </div>
-            </mat-tab>
-          </mat-tab-group>
-
-          <div class="form-row">
-            <mat-form-field appearance="outline" class="form-field">
-              <mat-label>{{ 'CATEGORIES.PRIORITY' | translate }}</mat-label>
-              <input formControlName="priority" matInput type="number"
-                     [placeholder]="'CATEGORIES.PRIORITY_PLACEHOLDER' | translate" required>
-              <mat-error *ngIf="categoryForm.get('priority')?.hasError('required')">
-                {{ 'VALIDATION.REQUIRED' | translate }}
-              </mat-error>
-              <mat-error *ngIf="categoryForm.get('priority')?.hasError('min')">
-                {{ 'VALIDATION.MIN' | translate }}: 0
-              </mat-error>
-            </mat-form-field>
-          </div>
-
-          <div class="form-row checkboxes-row">
-            <div class="checkbox-group">
-              <mat-checkbox class="admin-active-checkbox-wrapper" formControlName="active">
-                {{ 'CATEGORIES.ACTIVE' | translate }}
-              </mat-checkbox>
-            </div>
-
-            <div class="checkbox-group">
-              <mat-checkbox class="admin-mixable-checkbox-wrapper" formControlName="mixable">
-                {{ 'CATEGORIES.MIXABLE' | translate }}
-              </mat-checkbox>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAGS -->
-        <div class="form-section">
-          <h3 class="section-subtitle">
-            <mat-icon>label</mat-icon>
-            {{ 'CATEGORIES.ADMIN.TAGS' | translate }}
-          </h3>
-          <div class="form-row">
-            <mat-form-field appearance="outline" class="form-field full-width">
-              <mat-label>{{ 'CATEGORIES.ADMIN.SELECT_TAGS' | translate }}</mat-label>
-              <mat-select formControlName="tagIds" multiple>
-                <mat-option *ngFor="let t of allTags" [value]="t.id">
-                  {{ t.translatedName }}
-                </mat-option>
-              </mat-select>
-            </mat-form-field>
-          </div>
-        </div>
-      </div>
-
-      <!-- MEDIA SIDEBAR -->
-      <div class="media-sidebar">
-        <div class="form-section">
-          <h3 class="section-subtitle">
-            <mat-icon>image</mat-icon>
-            {{ 'CATEGORIES.ADMIN.MEDIA' | translate }}
-          </h3>
-
-          <input #fileInput (change)="onFileSelected($event)" hidden multiple type="file" accept="image/*,video/*">
-          <button (click)="fileInput.click()" class="upload-button" mat-stroked-button type="button">
-            <mat-icon>cloud_upload</mat-icon>
-            {{ 'CATEGORIES.ADMIN.UPLOAD_MEDIA' | translate }}
-          </button>
-
-          <div (cdkDropListDropped)="dropMedia($event)"
-               cdkDropList
-               class="media-list"
-               formArrayName="media">
-            <div *ngFor="let mediaControl of mediaControls.controls; let i = index"
-                 [formGroupName]="i"
-                 cdkDrag
-                 class="media-item">
-              <div class="media-preview-container">
-                <img *ngIf="mediaControl.get('contentType')?.value?.startsWith('image/')"
-                     [src]="mediaControl.get('preview')?.value"
-                     [alt]="'Media preview ' + (i + 1)"
-                     class="media-preview">
-                <video *ngIf="mediaControl.get('contentType')?.value?.startsWith('video/')"
-                       controls
-                       muted
-                       class="media-preview">
-                  <source [src]="mediaControl.get('preview')?.value" [type]="mediaControl.get('contentType')?.value">
-                </video>
-                <div class="media-overlay">
-                  <span class="media-type">
-                    {{ mediaControl.get('contentType')?.value?.split('/')[0] }}
-                  </span>
-                </div>
-              </div>
-              <div class="media-actions">
-                <button (click)="openMediaDeleteDialog(i)"
-                        mat-icon-button
-                        type="button"
-                        class="delete-btn"
-                        [matTooltip]="'COMMON.DELETE' | translate">
-                  <mat-icon>delete</mat-icon>
-                </button>
-                <mat-icon cdkDragHandle class="drag-handle"
+              <!-- MEDIA SIDEBAR -->
+              <div class="media-sidebar">
+                <div class="form-section">
+                  <h3 class="section-subtitle">
+                    <mat-icon>image</mat-icon>
+                    {{ 'CATEGORIES.ADMIN.MEDIA' | translate }}
+                  </h3>
+                  <input #fileInput (change)="onFileSelected($event)" hidden multiple type="file" accept="image/*,video/*">
+                  <button (click)="fileInput.click()" class="upload-button" mat-stroked-button type="button">
+                    <mat-icon>cloud_upload</mat-icon>
+                    {{ 'CATEGORIES.ADMIN.UPLOAD_MEDIA' | translate }}
+                  </button>
+                  <div (cdkDropListDropped)="dropMedia($event)"
+                    cdkDropList
+                    class="media-list"
+                    formArrayName="media">
+                    @for (mediaControl of mediaControls.controls; track mediaControl; let i = $index) {
+                      <div
+                        [formGroupName]="i"
+                        cdkDrag
+                        class="media-item">
+                        <div class="media-preview-container">
+                          @if (mediaControl.get('contentType')?.value?.startsWith('image/')) {
+                            <img
+                              [src]="$safeNavigationMigration(mediaControl.get('preview')?.value)"
+                              [alt]="'Media preview ' + (i + 1)"
+                              class="media-preview">
+                          }
+                          @if (mediaControl.get('contentType')?.value?.startsWith('video/')) {
+                            <video
+                              controls
+                              muted
+                              class="media-preview">
+                              <source [src]="$safeNavigationMigration(mediaControl.get('preview')?.value)" [type]="$safeNavigationMigration(mediaControl.get('contentType')?.value)">
+                            </video>
+                          }
+                          <div class="media-overlay">
+                            <span class="media-type">
+                              {{ mediaControl.get('contentType')?.value?.split('/')[0] }}
+                            </span>
+                          </div>
+                        </div>
+                        <div class="media-actions">
+                          <button (click)="openMediaDeleteDialog(i)"
+                            mat-icon-button
+                            type="button"
+                            class="delete-btn"
+                            [matTooltip]="'COMMON.DELETE' | translate">
+                            <mat-icon>delete</mat-icon>
+                          </button>
+                          <mat-icon cdkDragHandle class="drag-handle"
                           [matTooltip]="'COMMON.DRAG_TO_REORDER' | translate">drag_handle</mat-icon>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                  @if (mediaControls.length === 0) {
+                    <div class="no-media-placeholder">
+                      <mat-icon>photo_library</mat-icon>
+                      <p>{{ 'CATEGORIES.ADMIN.NO_MEDIA_UPLOADED' | translate }}</p>
+                    </div>
+                  }
+                </div>
               </div>
-            </div>
-          </div>
+            </form>
+          }
 
-          <div *ngIf="mediaControls.length === 0" class="no-media-placeholder">
-            <mat-icon>photo_library</mat-icon>
-            <p>{{ 'CATEGORIES.ADMIN.NO_MEDIA_UPLOADED' | translate }}</p>
-          </div>
-        </div>
-      </div>
-    </form>
-
-    <!-- FLOATING ACTION BAR -->
-    <div class="admin-actions-bar">
-      <div class="admin-action-buttons">
-        <button (click)="openCancelDialog()"
+          <!-- FLOATING ACTION BAR -->
+          <div class="admin-actions-bar">
+            <div class="admin-action-buttons">
+              <button (click)="openCancelDialog()"
                 color="warn"
                 mat-stroked-button
                 type="button"
                 class="cancel-btn">
-          <mat-icon>close</mat-icon>
-          {{ 'COMMON.CANCEL' | translate }}
-        </button>
-        <button [disabled]="!formInitialized || !categoryForm || categoryForm.invalid || saving"
+                <mat-icon>close</mat-icon>
+                {{ 'COMMON.CANCEL' | translate }}
+              </button>
+              <button [disabled]="!formInitialized || !categoryForm || categoryForm.invalid || saving"
                 color="primary"
                 form="categoryForm"
                 mat-flat-button
                 type="submit"
                 class="save-btn">
-          <mat-icon>save</mat-icon>
-          {{ saving ? ('COMMON.SAVING' | translate) : ('COMMON.SAVE' | translate) }}
-        </button>
+                <mat-icon>save</mat-icon>
+                {{ saving ? ('COMMON.SAVING' | translate) : ('COMMON.SAVE' | translate) }}
+              </button>
+            </div>
+          </div>
+        </mat-card>
       </div>
-    </div>
-  </mat-card>
-</div>

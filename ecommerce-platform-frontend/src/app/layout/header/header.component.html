@@ -11,48 +11,42 @@
     </button>
 
     <!-- Menu Panel -->
-    <div
-      class="navigation-menu-panel"
-      *ngIf="isMenuOpen"
-      (mouseenter)="onMenuMouseEnter()"
-      (mouseleave)="onMenuMouseLeave()">
-
-      <!-- Main Navigation Section -->
-      <div class="modern-menu-section navigation-section">
-        <h4 class="modern-section-title">{{ 'MENU.NAVIGATION.TITLE' | translate }}</h4>
-
-        <button
-          mat-menu-item
-          (click)="navigateToRoot()"
-          class="modern-menu-item">
-          <mat-icon>home</mat-icon>
-          <span>{{ 'MENU.NAVIGATION.HOME' | translate }}</span>
-        </button>
-
-        <button
-          mat-menu-item
-          (click)="navigateToProducts()"
-          class="modern-menu-item">
-          <mat-icon>shopping_bag</mat-icon>
-          <span>{{ 'MENU.NAVIGATION.PRODUCTS' | translate }}</span>
-        </button>
-
-        <button
-          mat-menu-item
-          (click)="navigateToMixing()"
-          class="modern-menu-item">
-          <mat-icon>blender</mat-icon>
-          <span>{{ 'MENU.NAVIGATION.MIXING' | translate }}</span>
-        </button>
-
-<!--        <button-->
-<!--          mat-menu-item-->
-<!--          (click)="navigateToMixtures()"-->
-<!--          class="modern-menu-item">-->
-<!--          <mat-icon>blender</mat-icon>-->
-<!--          <span>{{ 'MENU.NAVIGATION.MIXTURES' | translate }}</span>-->
-<!--        </button>-->
-
+    @if (isMenuOpen) {
+      <div
+        class="navigation-menu-panel"
+        (mouseenter)="onMenuMouseEnter()"
+        (mouseleave)="onMenuMouseLeave()">
+        <!-- Main Navigation Section -->
+        <div class="modern-menu-section navigation-section">
+          <h4 class="modern-section-title">{{ 'MENU.NAVIGATION.TITLE' | translate }}</h4>
+          <button
+            mat-menu-item
+            (click)="navigateToRoot()"
+            class="modern-menu-item">
+            <mat-icon>home</mat-icon>
+            <span>{{ 'MENU.NAVIGATION.HOME' | translate }}</span>
+          </button>
+          <button
+            mat-menu-item
+            (click)="navigateToProducts()"
+            class="modern-menu-item">
+            <mat-icon>shopping_bag</mat-icon>
+            <span>{{ 'MENU.NAVIGATION.PRODUCTS' | translate }}</span>
+          </button>
+          <button
+            mat-menu-item
+            (click)="navigateToMixing()"
+            class="modern-menu-item">
+            <mat-icon>blender</mat-icon>
+            <span>{{ 'MENU.NAVIGATION.MIXING' | translate }}</span>
+          </button>
+          <!--        <button-->
+          <!--          mat-menu-item-->
+          <!--          (click)="navigateToMixtures()"-->
+          <!--          class="modern-menu-item">-->
+          <!--          <mat-icon>blender</mat-icon>-->
+          <!--          <span>{{ 'MENU.NAVIGATION.MIXTURES' | translate }}</span>-->
+        <!--        </button>-->
         <button
           mat-menu-item
           (click)="navigateToSales()"
@@ -60,7 +54,6 @@
           <mat-icon>local_offer</mat-icon>
           <span>{{ 'MENU.NAVIGATION.SALES' | translate }}</span>
         </button>
-
         <button
           mat-menu-item
           (click)="navigateToAboutUs()"
@@ -68,7 +61,6 @@
           <mat-icon>info</mat-icon>
           <span>{{ 'MENU.NAVIGATION.ABOUT_US' | translate }}</span>
         </button>
-
         <button
           mat-menu-item
           (click)="navigateToContact()"
@@ -78,21 +70,23 @@
         </button>
       </div>
     </div>
-  </div>
+  }
+</div>
 
-  <!-- App Title -->
-  <div class="centered-title">
-    <button mat-button class="app-title-btn" (click)="navigateToRoot()">
-      <h1 class="app-title">{{ title }}</h1>
-    </button>
-  </div>
+<!-- App Title -->
+<div class="centered-title">
+  <button mat-button class="app-title-btn" (click)="navigateToRoot()">
+    <h1 class="app-title">{{ title }}</h1>
+  </button>
+</div>
 
-  <span class="spacer"></span>
+<span class="spacer"></span>
 
-  <!-- Toolbar Actions -->
-  <div class="toolbar-actions">
-    <!-- Language Selector -->
-    <div class="language-menu-container" *ngIf="languages.length > 0">
+<!-- Toolbar Actions -->
+<div class="toolbar-actions">
+  <!-- Language Selector -->
+  @if (languages.length > 0) {
+    <div class="language-menu-container">
       <button
         class="language-button"
         mat-icon-button
@@ -104,388 +98,379 @@
           [src]="'assets/flags/' + selectedLanguage.regionCode.toLowerCase() + '.svg'"
           class="locale-flag"
           alt="flag">
-      </button>
-
-      <mat-menu #langMenu="matMenu" class="language-menu">
-        <button
-          mat-menu-item
-          *ngFor="let lang of languages"
-          [class.active-language]="lang.languageCode === selectedLanguage.languageCode"
-          (click)="changeLanguage(lang.languageCode)">
-          <img
-            [src]="'assets/flags/' + lang.regionCode.toLowerCase() + '.svg'"
-            class="locale-flag"
-            alt="flag">
-          {{ lang.translatedName }}
         </button>
-      </mat-menu>
-    </div>
-
-    <!-- Shopping Cart -->
-    <div class="cart-container">
-      <button
-        #cartButton
-        mat-icon-button
-        class="cart-button"
-        (click)="goToCart()"
-        (mouseenter)="onCartButtonMouseEnter()"
-        (mouseleave)="onCartButtonMouseLeave()">
-        <div
-          class="cart-badge"
-          [class.has-items]="(totalCartItemCount$ | async) > 0"
-          [attr.data-count]="totalCartItemCount$ | async">
-          <mat-icon [class.has-items]="(totalCartItemCount$ | async) > 0">shopping_cart</mat-icon>
-          <span class="total-price" *ngIf="(totalCartItemCount$ | async) > 0">
-            {{ (cartService.cart$ | async)?.totalPrice | swissCurrency}}
-          </span>
+        <mat-menu #langMenu="matMenu" class="language-menu">
+          @for (lang of languages; track lang) {
+            <button
+              mat-menu-item
+              [class.active-language]="lang.languageCode === selectedLanguage.languageCode"
+              (click)="changeLanguage(lang.languageCode)">
+              <img
+                [src]="'assets/flags/' + lang.regionCode.toLowerCase() + '.svg'"
+                class="locale-flag"
+                alt="flag">
+                {{ lang.translatedName }}
+              </button>
+            }
+          </mat-menu>
         </div>
-      </button>
+      }
 
-      <!-- Cart Preview Panel -->
-      <div
-        class="cart-preview-panel"
-        *ngIf="isCartPreviewOpen"
-        (mouseenter)="onCartPreviewMouseEnter()"
-        (mouseleave)="onCartPreviewMouseLeave()"
-        [style.width.px]="getCartPreviewWidth()">
-
-        <!-- Loading States -->
-        <div *ngIf="isLoadingCart" class="loading-section">
-          <mat-progress-bar mode="indeterminate"></mat-progress-bar>
-        </div>
-
-        <div *ngIf="isTranslatingCart && !isLoadingCart" class="translating-section">
-          <mat-progress-bar mode="indeterminate" color="accent"></mat-progress-bar>
-          <div class="translating-text">{{ 'CART.TRANSLATING' | translate }}</div>
-        </div>
-
-        <!-- Cart Content -->
-        <ng-container *ngIf="!isLoadingCart && (cartService.cart$ | async) as cart">
-          <ng-container *ngIf="cart.items?.length > 0; else emptyCart">
-            <div class="cart-preview" [class.translating]="isTranslatingCart">
-              <h4>{{ 'CART.SUMMARY' | translate }}</h4>
-
-              <div
-                class="cart-items-grid"
-                [class.multi-column]="getColumnCount(cart.items) > 1"
-                [style.grid-template-columns]="'repeat(' + getColumnCount(cart.items) + ', 1fr)'"
-                [style.--columns]="getColumnCount(cart.items)"
-                [style.--separator-display]="getColumnCount(cart.items) > 1 ? 'block' : 'none'">
-
-                <!-- Render columns -->
-                <div
-                  class="cart-column"
-                  *ngFor="let columnIndex of getColumnRanges(cart.items); trackBy: trackByIndex">
-
-                  <!-- Render items for this column -->
-                  <div
-                    class="cart-item"
-                    *ngFor="let item of getItemsForColumn(cart.items, columnIndex); trackBy: trackCartItem">
-
-                    <!-- Product Items -->
-                    <ng-container *ngIf="item.cartItemType === 'PRODUCT' && item.product">
-                      <img
-                        *ngIf="item.product.media?.[0]"
-                        [src]="'data:' + item.product.media[0].contentType + ';base64,' + item.product.media[0].base64Data"
-                        [alt]="getTranslatedItemName(item)"
-                        class="item-image"
-                        (click)="goToProductFromCart(item.product); $event.stopPropagation()"/>
-
-                      <div class="item-info">
-                        <div class="item-header">
-            <span
-              class="item-name"
-              [matTooltip]="getTranslatedItemName(item)"
-              (click)="goToProductFromCart(item.product)">
-              {{ getTranslatedItemName(item) }}
-            </span>
-                          <span class="item-price">
-              {{ item.product.price | swissCurrency}}
-            </span>
-                        </div>
-
-                        <div class="item-controls">
-                          <div class="item-quantity">
-                            <div class="quantity-controls-container">
-                              <div class="quantity-selector" [class.loading]="isItemLoading(item)">
-                                <button
-                                  class="quantity-btn decrease"
-                                  [disabled]="isItemLoading(item) || isTranslatingCart"
-                                  (click)="updateItemQuantity(item, 'decrease'); $event.stopPropagation()">
-                                  <mat-icon>remove</mat-icon>
-                                </button>
-                                <input
-                                  type="number"
-                                  [value]="item.quantity"
-                                  min="0"
-                                  (change)="onQuantityChange($event, item)"
-                                  (keydown)="$event.stopPropagation()"
-                                  class="quantity-input"
-                                  [disabled]="isItemLoading(item) || isTranslatingCart">
-                                <button
-                                  class="quantity-btn increase"
-                                  [disabled]="isItemLoading(item) || isTranslatingCart"
-                                  (click)="updateItemQuantity(item, 'increase'); $event.stopPropagation()">
-                                  <mat-icon>add</mat-icon>
-                                </button>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div class="item-total">
-                            {{ (item.product?.price || item.mixture?.price || 0) * item.quantity | swissCurrency}}
-                          </div>
-                        </div>
-                      </div>
-                    </ng-container>
-
-                    <!-- Mixture Items -->
-                    <ng-container *ngIf="item.cartItemType === 'MIXTURE' && item.mixture">
-                      <mat-icon class="item-image mixture-icon">science</mat-icon>
-                      <div class="item-info">
-                        <div class="item-header">
-            <span
-              class="item-name"
-              [matTooltip]="getTranslatedItemName(item)">
-              {{ getTranslatedItemName(item) }}
-            </span>
-                          <span class="item-price">
-              {{ item.mixture.price | swissCurrency }}
-            </span>
-                        </div>
-
-                        <div class="item-controls">
-                          <div class="item-quantity">
-                            <div class="quantity-controls-container">
-                              <div class="quantity-selector" [class.loading]="isItemLoading(item)">
-                                <button
-                                  class="quantity-btn decrease"
-                                  [disabled]="isItemLoading(item) || isTranslatingCart"
-                                  (click)="updateItemQuantity(item, 'decrease'); $event.stopPropagation()">
-                                  <mat-icon>remove</mat-icon>
-                                </button>
-                                <input
-                                  type="number"
-                                  [value]="item.quantity"
-                                  min="0"
-                                  (change)="onQuantityChange($event, item)"
-                                  (keydown)="$event.stopPropagation()"
-                                  class="quantity-input"
-                                  [disabled]="isItemLoading(item) || isTranslatingCart">
-                                <button
-                                  class="quantity-btn increase"
-                                  [disabled]="isItemLoading(item) || isTranslatingCart"
-                                  (click)="updateItemQuantity(item, 'increase'); $event.stopPropagation()">
-                                  <mat-icon>add</mat-icon>
-                                </button>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div class="item-total">
-                            {{ item.mixture.price * item.quantity | swissCurrency }}
-                          </div>
-                        </div>
-                      </div>
-                    </ng-container>
-
-                    <!-- Item Actions -->
-                    <div class="item-actions">
-                      <button
-                        mat-icon-button
-                        class="btn-remove"
-                        (click)="removeItem(item.itemId); $event.stopPropagation()"
-                        [title]="'CART.REMOVE' | translate"
-                        [disabled]="isTranslatingCart">
-                        <mat-icon>delete_outline</mat-icon>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Cart Footer -->
-              <div class="cart-footer">
-                <div class="cart-total">
-                  {{ cart.totalPrice | swissCurrency }}
-                </div>
-                <button
-                  mat-flat-button
-                  color="primary"
-                  (click)="goToCart(); $event.stopPropagation()"
-                  [disabled]="isTranslatingCart">
-                  {{ 'CART.VIEW_CART' | translate }}
-                </button>
-              </div>
-            </div>
-          </ng-container>
-
-          <ng-template #emptyCart>
-            <div class="empty-cart">
-              {{ 'CART.EMPTY' | translate }}
-            </div>
-          </ng-template>
-        </ng-container>
-      </div>
-    </div>
-
-    <!-- User Menu -->
-    <div class="modern-user-menu-container">
-      <!-- User Button - Logged In -->
-      <button
-        *ngIf="authService.isAuthenticated$ | async; else modernLoginBtn"
-        mat-icon-button
-        class="modern-user-button logged-in"
-        (mouseenter)="onUserButtonMouseEnter()"
-        (mouseleave)="onUserButtonMouseLeave()">
-        <mat-icon>person</mat-icon>
-      </button>
-
-      <!-- User Button - Anonymous -->
-      <ng-template #modernLoginBtn>
+      <!-- Shopping Cart -->
+      <div class="cart-container">
         <button
-          (click)="onUserIconClick()"
+          #cartButton
           mat-icon-button
-          class="modern-user-button anonymous"
-          (mouseenter)="onUserButtonMouseEnter()"
-          (mouseleave)="onUserButtonMouseLeave()">
-          <mat-icon>person</mat-icon>
+          class="cart-button"
+          (click)="goToCart()"
+          (mouseenter)="onCartButtonMouseEnter()"
+          (mouseleave)="onCartButtonMouseLeave()">
+          <div
+            class="cart-badge"
+            [class.has-items]="(totalCartItemCount$ | async) > 0"
+            [attr.data-count]="totalCartItemCount$ | async">
+            <mat-icon [class.has-items]="(totalCartItemCount$ | async) > 0">shopping_cart</mat-icon>
+            @if ((totalCartItemCount$ | async) > 0) {
+              <span class="total-price">
+                {{ $safeNavigationMigration((cartService.cart$ | async)?.totalPrice) | swissCurrency}}
+              </span>
+            }
+          </div>
         </button>
-      </ng-template>
 
-      <!-- User Menu Panel -->
-      <div
-        class="user-menu-panel"
-        *ngIf="isUserMenuOpen"
-        (mouseenter)="onUserMenuMouseEnter()"
-        (mouseleave)="onUserMenuMouseLeave()">
+        <!-- Cart Preview Panel -->
+        @if (isCartPreviewOpen) {
+          <div
+            class="cart-preview-panel"
+            (mouseenter)="onCartPreviewMouseEnter()"
+            (mouseleave)="onCartPreviewMouseLeave()"
+            [style.width.px]="getCartPreviewWidth()">
+            <!-- Loading States -->
+            @if (isLoadingCart) {
+              <div class="loading-section">
+                <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+              </div>
+            }
+            @if (isTranslatingCart && !isLoadingCart) {
+              <div class="translating-section">
+                <mat-progress-bar mode="indeterminate" color="accent"></mat-progress-bar>
+                <div class="translating-text">{{ 'CART.TRANSLATING' | translate }}</div>
+              </div>
+            }
+            <!-- Cart Content -->
+            @if (!isLoadingCart && (cartService.cart$ | async); as cart) {
+              @if (cart.items?.length > 0) {
+                <div class="cart-preview" [class.translating]="isTranslatingCart">
+                  <h4>{{ 'CART.SUMMARY' | translate }}</h4>
+                  <div
+                    class="cart-items-grid"
+                    [class.multi-column]="getColumnCount(cart.items) > 1"
+                    [style.grid-template-columns]="'repeat(' + getColumnCount(cart.items) + ', 1fr)'"
+                    [style.--columns]="getColumnCount(cart.items)"
+                    [style.--separator-display]="getColumnCount(cart.items) > 1 ? 'block' : 'none'">
+                    <!-- Render columns -->
+                    @for (columnIndex of getColumnRanges(cart.items); track $index) {
+                      <div
+                        class="cart-column"
+                        >
+                        <!-- Render items for this column -->
+                        @for (item of getItemsForColumn(cart.items, columnIndex); track trackCartItem($index, item)) {
+                          <div
+                            class="cart-item"
+                            >
+                            <!-- Product Items -->
+                            @if (item.cartItemType === 'PRODUCT' && item.product) {
+                              @if (item.product.media?.[0]) {
+                                <img
+                                  [src]="'data:' + item.product.media[0].contentType + ';base64,' + item.product.media[0].base64Data"
+                                  [alt]="getTranslatedItemName(item)"
+                                  class="item-image"
+                                  (click)="goToProductFromCart(item.product); $event.stopPropagation()"/>
+                              }
+                              <div class="item-info">
+                                <div class="item-header">
+                                  <span
+                                    class="item-name"
+                                    [matTooltip]="getTranslatedItemName(item)"
+                                    (click)="goToProductFromCart(item.product)">
+                                    {{ getTranslatedItemName(item) }}
+                                  </span>
+                                  <span class="item-price">
+                                    {{ item.product.price | swissCurrency}}
+                                  </span>
+                                </div>
+                                <div class="item-controls">
+                                  <div class="item-quantity">
+                                    <div class="quantity-controls-container">
+                                      <div class="quantity-selector" [class.loading]="isItemLoading(item)">
+                                        <button
+                                          class="quantity-btn decrease"
+                                          [disabled]="isItemLoading(item) || isTranslatingCart"
+                                          (click)="updateItemQuantity(item, 'decrease'); $event.stopPropagation()">
+                                          <mat-icon>remove</mat-icon>
+                                        </button>
+                                        <input
+                                          type="number"
+                                          [value]="item.quantity"
+                                          min="0"
+                                          (change)="onQuantityChange($event, item)"
+                                          (keydown)="$event.stopPropagation()"
+                                          class="quantity-input"
+                                          [disabled]="isItemLoading(item) || isTranslatingCart">
+                                          <button
+                                            class="quantity-btn increase"
+                                            [disabled]="isItemLoading(item) || isTranslatingCart"
+                                            (click)="updateItemQuantity(item, 'increase'); $event.stopPropagation()">
+                                            <mat-icon>add</mat-icon>
+                                          </button>
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="item-total">
+                                      {{ (item.product?.price || item.mixture?.price || 0) * item.quantity | swissCurrency}}
+                                    </div>
+                                  </div>
+                                </div>
+                              }
+                              <!-- Mixture Items -->
+                              @if (item.cartItemType === 'MIXTURE' && item.mixture) {
+                                <mat-icon class="item-image mixture-icon">science</mat-icon>
+                                <div class="item-info">
+                                  <div class="item-header">
+                                    <span
+                                      class="item-name"
+                                      [matTooltip]="getTranslatedItemName(item)">
+                                      {{ getTranslatedItemName(item) }}
+                                    </span>
+                                    <span class="item-price">
+                                      {{ item.mixture.price | swissCurrency }}
+                                    </span>
+                                  </div>
+                                  <div class="item-controls">
+                                    <div class="item-quantity">
+                                      <div class="quantity-controls-container">
+                                        <div class="quantity-selector" [class.loading]="isItemLoading(item)">
+                                          <button
+                                            class="quantity-btn decrease"
+                                            [disabled]="isItemLoading(item) || isTranslatingCart"
+                                            (click)="updateItemQuantity(item, 'decrease'); $event.stopPropagation()">
+                                            <mat-icon>remove</mat-icon>
+                                          </button>
+                                          <input
+                                            type="number"
+                                            [value]="item.quantity"
+                                            min="0"
+                                            (change)="onQuantityChange($event, item)"
+                                            (keydown)="$event.stopPropagation()"
+                                            class="quantity-input"
+                                            [disabled]="isItemLoading(item) || isTranslatingCart">
+                                            <button
+                                              class="quantity-btn increase"
+                                              [disabled]="isItemLoading(item) || isTranslatingCart"
+                                              (click)="updateItemQuantity(item, 'increase'); $event.stopPropagation()">
+                                              <mat-icon>add</mat-icon>
+                                            </button>
+                                          </div>
+                                        </div>
+                                      </div>
+                                      <div class="item-total">
+                                        {{ item.mixture.price * item.quantity | swissCurrency }}
+                                      </div>
+                                    </div>
+                                  </div>
+                                }
+                                <!-- Item Actions -->
+                                <div class="item-actions">
+                                  <button
+                                    mat-icon-button
+                                    class="btn-remove"
+                                    (click)="removeItem(item.itemId); $event.stopPropagation()"
+                                    [title]="'CART.REMOVE' | translate"
+                                    [disabled]="isTranslatingCart">
+                                    <mat-icon>delete_outline</mat-icon>
+                                  </button>
+                                </div>
+                              </div>
+                            }
+                          </div>
+                        }
+                      </div>
+                      <!-- Cart Footer -->
+                      <div class="cart-footer">
+                        <div class="cart-total">
+                          {{ cart.totalPrice | swissCurrency }}
+                        </div>
+                        <button
+                          mat-flat-button
+                          color="primary"
+                          (click)="goToCart(); $event.stopPropagation()"
+                          [disabled]="isTranslatingCart">
+                          {{ 'CART.VIEW_CART' | translate }}
+                        </button>
+                      </div>
+                    </div>
+                  } @else {
+                    <div class="empty-cart">
+                      {{ 'CART.EMPTY' | translate }}
+                    </div>
+                  }
+                }
+              </div>
+            }
+          </div>
 
-        <!-- Admin Section -->
-        <div
-          class="modern-menu-section admin-section"
-          *ngIf="(authService.isAuthenticated$ | async) && authService.hasRole('user_admin')">
-          <h4 class="modern-section-title">{{ 'MENU.ADMIN.TITLE' | translate }}</h4>
+          <!-- User Menu -->
+          <div class="modern-user-menu-container">
+            <!-- User Button - Logged In -->
+            @if (authService.isAuthenticated$ | async) {
+              <button
+                mat-icon-button
+                class="modern-user-button logged-in"
+                (mouseenter)="onUserButtonMouseEnter()"
+                (mouseleave)="onUserButtonMouseLeave()">
+                <mat-icon>person</mat-icon>
+              </button>
+            } @else {
+              <button
+                (click)="onUserIconClick()"
+                mat-icon-button
+                class="modern-user-button anonymous"
+                (mouseenter)="onUserButtonMouseEnter()"
+                (mouseleave)="onUserButtonMouseLeave()">
+                <mat-icon>person</mat-icon>
+              </button>
+            }
 
-          <button
-            mat-menu-item
-            (click)="navigateToAdminCategories()"
-            class="modern-menu-item">
-            <mat-icon>category</mat-icon>
-            <span>{{ 'MENU.ADMIN.CATEGORIES' | translate }}</span>
-          </button>
+            <!-- User Button - Anonymous -->
 
-          <button
-            mat-menu-item
-            (click)="navigateToAdminProducts()"
-            class="modern-menu-item">
-            <mat-icon>inventory</mat-icon>
-            <span>{{ 'MENU.ADMIN.PRODUCTS' | translate }}</span>
-          </button>
-
-          <button
-            mat-menu-item
-            (click)="navigateToAdminMixtures()"
-            class="modern-menu-item">
-            <mat-icon>science</mat-icon>
-            <span>{{ 'MENU.ADMIN.MIXTURES' | translate }}</span>
-          </button>
-
-          <button
-            mat-menu-item
-            (click)="navigateToAdminTags()"
-            class="modern-menu-item">
-            <mat-icon>label</mat-icon>
-            <span>{{ 'MENU.ADMIN.TAGS' | translate }}</span>
-          </button>
-
-          <button
-            mat-menu-item
-            (click)="navigateToAdminCustomers()"
-            class="modern-menu-item">
-            <mat-icon>people</mat-icon>
-            <span>{{ 'MENU.ADMIN.CUSTOMERS' | translate }}</span>
-          </button>
-
-          <button
-            mat-menu-item
-            (click)="navigateToAdminOrders()"
-            class="modern-menu-item">
-            <mat-icon>list_alt</mat-icon>
-            <span>{{ 'MENU.ADMIN.ORDERS' | translate }}</span>
-          </button>
-
-          <button
-            mat-menu-item
-            (click)="navigateToAdminLocalizationConfiguration()"
-            class="modern-menu-item">
-            <mat-icon>settings</mat-icon>
-            <span>{{ 'MENU.ADMIN.CONFIGURATION.LOCALIZATION' | translate }}</span>
-          </button>
-
-          <button
-            mat-menu-item
-            (click)="navigateToAdminEmailsConfiguration()"
-            class="modern-menu-item">
-            <mat-icon>mail</mat-icon>
-            <span>{{ 'MENU.ADMIN.CONFIGURATION.EMAILS' | translate }}</span>
-          </button>
+            <!-- User Menu Panel -->
+            @if (isUserMenuOpen) {
+              <div
+                class="user-menu-panel"
+                (mouseenter)="onUserMenuMouseEnter()"
+                (mouseleave)="onUserMenuMouseLeave()">
+                <!-- Admin Section -->
+                @if ((authService.isAuthenticated$ | async) && authService.hasRole('user_admin')) {
+                  <div
+                    class="modern-menu-section admin-section"
+                    >
+                    <h4 class="modern-section-title">{{ 'MENU.ADMIN.TITLE' | translate }}</h4>
+                    <button
+                      mat-menu-item
+                      (click)="navigateToAdminCategories()"
+                      class="modern-menu-item">
+                      <mat-icon>category</mat-icon>
+                      <span>{{ 'MENU.ADMIN.CATEGORIES' | translate }}</span>
+                    </button>
+                    <button
+                      mat-menu-item
+                      (click)="navigateToAdminProducts()"
+                      class="modern-menu-item">
+                      <mat-icon>inventory</mat-icon>
+                      <span>{{ 'MENU.ADMIN.PRODUCTS' | translate }}</span>
+                    </button>
+                    <button
+                      mat-menu-item
+                      (click)="navigateToAdminMixtures()"
+                      class="modern-menu-item">
+                      <mat-icon>science</mat-icon>
+                      <span>{{ 'MENU.ADMIN.MIXTURES' | translate }}</span>
+                    </button>
+                    <button
+                      mat-menu-item
+                      (click)="navigateToAdminTags()"
+                      class="modern-menu-item">
+                      <mat-icon>label</mat-icon>
+                      <span>{{ 'MENU.ADMIN.TAGS' | translate }}</span>
+                    </button>
+                    <button
+                      mat-menu-item
+                      (click)="navigateToAdminCustomers()"
+                      class="modern-menu-item">
+                      <mat-icon>people</mat-icon>
+                      <span>{{ 'MENU.ADMIN.CUSTOMERS' | translate }}</span>
+                    </button>
+                    <button
+                      mat-menu-item
+                      (click)="navigateToAdminOrders()"
+                      class="modern-menu-item">
+                      <mat-icon>list_alt</mat-icon>
+                      <span>{{ 'MENU.ADMIN.ORDERS' | translate }}</span>
+                    </button>
+                    <button
+                      mat-menu-item
+                      (click)="navigateToAdminLocalizationConfiguration()"
+                      class="modern-menu-item">
+                      <mat-icon>settings</mat-icon>
+                      <span>{{ 'MENU.ADMIN.CONFIGURATION.LOCALIZATION' | translate }}</span>
+                    </button>
+                    <button
+                      mat-menu-item
+                      (click)="navigateToAdminEmailsConfiguration()"
+                      class="modern-menu-item">
+                      <mat-icon>mail</mat-icon>
+                      <span>{{ 'MENU.ADMIN.CONFIGURATION.EMAILS' | translate }}</span>
+                    </button>
+                  </div>
+                }
+                <!-- Client Section -->
+                @if ((authService.isAuthenticated$ | async) && authService.hasRole('user_client')) {
+                  <div
+                    class="modern-menu-section client-section"
+                    >
+                    <h4 class="modern-section-title">{{ 'MENU.CLIENT.TITLE' | translate }}</h4>
+                    <button
+                      mat-menu-item
+                      (click)="navigateToProfile()"
+                      class="modern-menu-item">
+                      <mat-icon>account_circle</mat-icon>
+                      <span>{{ 'MENU.CLIENT.PROFILE' | translate }}</span>
+                    </button>
+                    <button
+                      mat-menu-item
+                      (click)="navigateToOrders()"
+                      class="modern-menu-item">
+                      <mat-icon>receipt_long</mat-icon>
+                      <span>{{ 'MENU.CLIENT.ORDERS' | translate }}</span>
+                    </button>
+                    <button
+                      mat-menu-item
+                      (click)="logout()"
+                      class="modern-menu-item logout-item">
+                      <mat-icon>logout</mat-icon>
+                      <span>{{ 'MENU.LOGOUT' | translate }}</span>
+                    </button>
+                  </div>
+                }
+                <!-- Anonymous Section -->
+                @if (!(authService.isAuthenticated$ | async)) {
+                  <div
+                    class="modern-menu-section anonymous-section"
+                    >
+                    <h4 class="modern-section-title">{{ 'MENU.ACCOUNT.TITLE' | translate }}</h4>
+                    <button
+                      mat-menu-item
+                      (click)="onUserIconClick()"
+                      class="modern-menu-item"
+                      [title]="'MENU.LOGIN' | translate">
+                      <mat-icon>login</mat-icon>
+                      <span>{{ 'MENU.LOGIN' | translate }}</span>
+                    </button>
+                  </div>
+                }
+              </div>
+            }
+          </div>
         </div>
+      </mat-toolbar>
 
-        <!-- Client Section -->
+      <!-- Popups and Overlays -->
+      @if (isPopupOpen) {
+        <app-auth-popup (closePopup)="closeAuthPopup()"></app-auth-popup>
+      }
+      @if (isSearchFocused) {
         <div
-          class="modern-menu-section client-section"
-          *ngIf="(authService.isAuthenticated$ | async) && authService.hasRole('user_client')">
-          <h4 class="modern-section-title">{{ 'MENU.CLIENT.TITLE' | translate }}</h4>
-
-          <button
-            mat-menu-item
-            (click)="navigateToProfile()"
-            class="modern-menu-item">
-            <mat-icon>account_circle</mat-icon>
-            <span>{{ 'MENU.CLIENT.PROFILE' | translate }}</span>
-          </button>
-
-          <button
-            mat-menu-item
-            (click)="navigateToOrders()"
-            class="modern-menu-item">
-            <mat-icon>receipt_long</mat-icon>
-            <span>{{ 'MENU.CLIENT.ORDERS' | translate }}</span>
-          </button>
-
-          <button
-            mat-menu-item
-            (click)="logout()"
-            class="modern-menu-item logout-item">
-            <mat-icon>logout</mat-icon>
-            <span>{{ 'MENU.LOGOUT' | translate }}</span>
-          </button>
+          class="search-backdrop"
+          (click)="onSearchBackdropClick()">
         </div>
-
-        <!-- Anonymous Section -->
-        <div
-          class="modern-menu-section anonymous-section"
-          *ngIf="!(authService.isAuthenticated$ | async)">
-          <h4 class="modern-section-title">{{ 'MENU.ACCOUNT.TITLE' | translate }}</h4>
-
-          <button
-            mat-menu-item
-            (click)="onUserIconClick()"
-            class="modern-menu-item"
-            [title]="'MENU.LOGIN' | translate">
-            <mat-icon>login</mat-icon>
-            <span>{{ 'MENU.LOGIN' | translate }}</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-</mat-toolbar>
-
-<!-- Popups and Overlays -->
-<app-auth-popup (closePopup)="closeAuthPopup()" *ngIf="isPopupOpen"></app-auth-popup>
-<div
-  class="search-backdrop"
-  *ngIf="isSearchFocused"
-  (click)="onSearchBackdropClick()">
-</div>
+      }

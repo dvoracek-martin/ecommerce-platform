@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {AbstractControl, FormBuilder, FormGroup, FormGroupDirective, ValidatorFn, Validators} from '@angular/forms';
 import {HttpClient} from '@angular/common/http';
 import {AuthService} from '../../../services/auth.service';
@@ -30,6 +30,7 @@ interface PasswordStrength {
   templateUrl: './customers.component.html',
   styleUrls: ['./customers.component.scss'],
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   animations: [
     trigger('slideDown', [
       state('void', style({height: '0', opacity: 0, overflow: 'hidden'})),

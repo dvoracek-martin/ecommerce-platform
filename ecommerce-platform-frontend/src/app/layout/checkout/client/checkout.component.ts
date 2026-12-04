@@ -1,4 +1,4 @@
-import {ChangeDetectorRef, Component, OnInit, TemplateRef, ViewChild} from '@angular/core';
+import {ChangeDetectorRef, Component, OnInit, TemplateRef, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {Router} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {AuthService} from '../../../services/auth.service';
@@ -41,6 +41,7 @@ interface CartItemWithDetails extends CartItem {
   templateUrl: './checkout.component.html',
   styleUrls: ['./checkout.component.scss'],
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   animations: [
     trigger('slideDown', [
       state('void', style({height: '0', opacity: 0, overflow: 'hidden'})),

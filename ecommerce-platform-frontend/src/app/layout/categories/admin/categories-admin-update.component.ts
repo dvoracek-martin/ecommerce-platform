@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {CdkDragDrop, moveItemInArray} from '@angular/cdk/drag-drop';
@@ -22,6 +22,7 @@ import {LocalizedFieldDTO} from '../../../dto/base/localized-field-dto';
   selector: 'app-categories-admin-update',
   templateUrl: './categories-admin-update.component.html',
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./categories-admin-update.component.scss']
 })
 export class CategoriesAdminUpdateComponent implements OnInit, OnDestroy {

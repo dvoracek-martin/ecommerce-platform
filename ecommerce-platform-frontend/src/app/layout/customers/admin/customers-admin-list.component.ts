@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewChild, OnDestroy} from '@angular/core';
+import {Component, OnInit, ViewChild, OnDestroy, ChangeDetectionStrategy} from '@angular/core';
 import {Router} from '@angular/router';
 import {MatTableDataSource} from '@angular/material/table';
 import {MatPaginator} from '@angular/material/paginator';
@@ -18,6 +18,7 @@ import {TranslateService} from '@ngx-translate/core';
   selector: 'app-customers-admin-list',
   templateUrl: './customers-admin-list.component.html',
   styleUrls: ['./customers-admin-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class CustomersAdminListComponent implements OnInit, OnDestroy {

@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Subject, takeUntil} from 'rxjs';
 import {Router} from '@angular/router';
@@ -15,6 +15,7 @@ import {ConfirmationDialogComponent} from '../../../../shared/confirmation-dialo
   selector: 'app-configuration-admin',
   templateUrl: './configuration-localization-admin.component.html',
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./configuration-localization-admin.component.scss']
 })
 export class ConfigurationLocalizationAdminComponent implements OnInit, OnDestroy {

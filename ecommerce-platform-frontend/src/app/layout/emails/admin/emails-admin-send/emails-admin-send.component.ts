@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { forkJoin, Observable, of, Subject } from 'rxjs';
@@ -40,6 +40,7 @@ interface ProcessedEmail {
   templateUrl: './emails-admin-send.component.html',
   styleUrls: ['./emails-admin-send.component.scss'],
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   animations: [
     trigger('previewToggle', [
       state('hidden', style({

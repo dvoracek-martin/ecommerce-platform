@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Router} from '@angular/router';
 import {MatDialog} from '@angular/material/dialog';
@@ -19,6 +19,7 @@ import {BaseEmoji} from "unicode-emoji";
   selector: 'app-tags-admin-create',
   templateUrl: './tags-admin-create.component.html',
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./tags-admin-create.component.scss']
 })
 export class TagsAdminCreateComponent implements OnInit, OnDestroy {

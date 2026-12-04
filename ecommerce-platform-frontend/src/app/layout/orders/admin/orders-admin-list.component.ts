@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {Component, OnInit, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {Router} from '@angular/router';
 import {MatTableDataSource} from '@angular/material/table';
 import {MatPaginator} from '@angular/material/paginator';
@@ -26,6 +26,7 @@ interface OrderWithCustomer extends ResponseOrderDTO {
   selector: 'app-order-list-admin',
   templateUrl: './orders-admin-list.component.html',
   styleUrls: ['./orders-admin-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class OrdersAdminListComponent implements OnInit {

@@ -2,24 +2,31 @@
   <div class="product-detail-container">
     <div class="product-card">
       <!-- Header -->
-      <div class="product-header-section" *ngIf="product">
-        <div class="product-header-content">
-          <!-- Title and Tags Section -->
-          <div class="product-title-section">
-            <div class="title-content">
-              <div class="title-main">
-                <h1 class="product-title">{{ product.translatedName }}</h1>
-                <div class="title-meta">
-                  <div class="product-row">
-                    <p class="product-subtitle">{{ 'PRODUCTS.SUBTITLE' | translate }}</p>
-                    <div class="tags-badges" *ngIf="product.responseTagDTOS?.length">
-                      <div class="tags-container" *ngIf="product.responseTagDTOS?.length">
-                        <app-tag-badge
-                          *ngFor="let tag of product.responseTagDTOS"
-                          [tag]="tag"
-                          (tagClicked)="onTagClick($event)">
-                        </app-tag-badge>
-                      </div>
+      @if (product) {
+        <div class="product-header-section">
+          <div class="product-header-content">
+            <!-- Title and Tags Section -->
+            <div class="product-title-section">
+              <div class="title-content">
+                <div class="title-main">
+                  <h1 class="product-title">{{ product.translatedName }}</h1>
+                  <div class="title-meta">
+                    <div class="product-row">
+                      <p class="product-subtitle">{{ 'PRODUCTS.SUBTITLE' | translate }}</p>
+                      @if (product.responseTagDTOS?.length) {
+                        <div class="tags-badges">
+                          @if (product.responseTagDTOS?.length) {
+                            <div class="tags-container">
+                              @for (tag of product.responseTagDTOS; track tag) {
+                                <app-tag-badge
+                                  [tag]="tag"
+                                  (tagClicked)="onTagClick($event)">
+                                </app-tag-badge>
+                              }
+                            </div>
+                          }
+                        </div>
+                      }
                     </div>
                   </div>
                 </div>
@@ -27,7 +34,7 @@
             </div>
           </div>
         </div>
-      </div>
+      }
 
       <!-- Modern Breadcrumbs -->
       <nav class="modern-breadcrumbs">
@@ -53,87 +60,92 @@
       </nav>
 
       <!-- Loading state -->
-      <div *ngIf="loading" class="loading-section">
-        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
-        <div class="loading-text">{{ 'PRODUCTS.LOADING' | translate }}</div>
-      </div>
+      @if (loading) {
+        <div class="loading-section">
+          <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+          <div class="loading-text">{{ 'PRODUCTS.LOADING' | translate }}</div>
+        </div>
+      }
 
       <!-- Error state -->
-      <div *ngIf="error" class="error-section">
-        <mat-icon class="error-icon" color="warn">error_outline</mat-icon>
-        <div class="error-text">{{ error }}</div>
-        <button (click)="backToList()" color="warn" mat-stroked-button>
-          <mat-icon>arrow_back</mat-icon>
-          {{ 'COMMON.BACK_TO_PRODUCTS' | translate }}
-        </button>
-      </div>
+      @if (error) {
+        <div class="error-section">
+          <mat-icon class="error-icon" color="warn">error_outline</mat-icon>
+          <div class="error-text">{{ error }}</div>
+          <button (click)="backToList()" color="warn" mat-stroked-button>
+            <mat-icon>arrow_back</mat-icon>
+            {{ 'COMMON.BACK_TO_PRODUCTS' | translate }}
+          </button>
+        </div>
+      }
 
       <!-- Product Content -->
-      <div *ngIf="product" class="product-content">
-        <div class="content-layout">
-          <!-- Main Content -->
-          <div class="main-content">
-            <!-- Product Info -->
-            <div class="info-section">
-              <!-- Description -->
-              <div class="info-card" *ngIf="product.translatedDescription">
-                <h3>
-                  <mat-icon>description</mat-icon>
-                  {{ 'PRODUCTS.DESCRIPTION' | translate }}
-                </h3>
-                <p>{{ product.translatedDescription }}</p>
-              </div>
-
-              <!-- Product Details -->
-              <div class="info-card" *ngIf="product.weightGrams">
-                <h3>
-                  <mat-icon>info</mat-icon>
-                  {{ 'PRODUCTS.DETAILS' | translate }}
-                </h3>
-                <div class="detail-grid">
-                  <div class="detail-item">
-                    <span class="detail-label">{{ 'PRODUCTS.WEIGHT' | translate }}:</span>
-                    <span class="detail-value">{{ product.weightGrams }} g</span>
+      @if (product) {
+        <div class="product-content">
+          <div class="content-layout">
+            <!-- Main Content -->
+            <div class="main-content">
+              <!-- Product Info -->
+              <div class="info-section">
+                <!-- Description -->
+                @if (product.translatedDescription) {
+                  <div class="info-card">
+                    <h3>
+                      <mat-icon>description</mat-icon>
+                      {{ 'PRODUCTS.DESCRIPTION' | translate }}
+                    </h3>
+                    <p>{{ product.translatedDescription }}</p>
                   </div>
-                </div>
+                }
+                <!-- Product Details -->
+                @if (product.weightGrams) {
+                  <div class="info-card">
+                    <h3>
+                      <mat-icon>info</mat-icon>
+                      {{ 'PRODUCTS.DETAILS' | translate }}
+                    </h3>
+                    <div class="detail-grid">
+                      <div class="detail-item">
+                        <span class="detail-label">{{ 'PRODUCTS.WEIGHT' | translate }}:</span>
+                        <span class="detail-value">{{ product.weightGrams }} g</span>
+                      </div>
+                    </div>
+                  </div>
+                }
               </div>
             </div>
-          </div>
-
-          <!-- Sidebar with Purchase and Gallery -->
-          <div class="sidebar">
-
-            <!-- Purchase Box -->
-            <div class="purchase-card">
-              <div class="price-section">
-                <span class="price">{{ product.price | swissCurrency }}</span>
+            <!-- Sidebar with Purchase and Gallery -->
+            <div class="sidebar">
+              <!-- Purchase Box -->
+              <div class="purchase-card">
+                <div class="price-section">
+                  <span class="price">{{ product.price | swissCurrency }}</span>
+                </div>
+                <button (click)="addToCart()" class="add-to-cart-btn">
+                  <mat-icon>add_shopping_cart</mat-icon>
+                  {{ 'PRODUCTS.ADD_TO_CART' | translate }}
+                </button>
               </div>
-              <button (click)="addToCart()" class="add-to-cart-btn">
-                <mat-icon>add_shopping_cart</mat-icon>
-                {{ 'PRODUCTS.ADD_TO_CART' | translate }}
+              <!-- Gallery Box -->
+              @if (product.media?.length) {
+                <app-compact-gallery
+                  [product]="product"
+                  [activeSlideIndex]="activeSlideIndex"
+                  (slideChange)="goToSlide($event)"
+                  (openGallery)="openGallery()"
+                  (prevSlide)="prevSlide()"
+                  (nextSlide)="nextSlide()">
+                </app-compact-gallery>
+              }
+              <!-- Back Button -->
+              <button (click)="backToList()" mat-stroked-button class="back-btn">
+                <mat-icon>arrow_back</mat-icon>
+                {{ 'COMMON.BACK_TO_PRODUCTS' | translate }}
               </button>
             </div>
-
-
-            <!-- Gallery Box -->
-            <app-compact-gallery
-              *ngIf="product.media?.length"
-              [product]="product"
-              [activeSlideIndex]="activeSlideIndex"
-              (slideChange)="goToSlide($event)"
-              (openGallery)="openGallery()"
-              (prevSlide)="prevSlide()"
-              (nextSlide)="nextSlide()">
-            </app-compact-gallery>
-
-            <!-- Back Button -->
-            <button (click)="backToList()" mat-stroked-button class="back-btn">
-              <mat-icon>arrow_back</mat-icon>
-              {{ 'COMMON.BACK_TO_PRODUCTS' | translate }}
-            </button>
           </div>
         </div>
-      </div>
+      }
     </div>
   </div>
 </div>

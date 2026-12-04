@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Cart, CartItem, CartService} from '../../../services/cart.service';
 import {ProductService} from '../../../services/product.service';
 import {MixtureService} from '../../../services/mixture.service';
@@ -27,6 +27,7 @@ interface CartItemWithDetails extends CartItem {
   selector: 'app-cart',
   templateUrl: './cart.component.html',
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./cart.component.scss']
 })
 export class CartComponent implements OnInit, OnDestroy {

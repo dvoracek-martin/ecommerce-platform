@@ -1,17 +1,17 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { ResponseTagDTO } from '../../dto/tag/response-tag-dto';
 import {MatIcon} from '@angular/material/icon';
 import {MatTooltip} from '@angular/material/tooltip';
-import {NgIf} from '@angular/common';
+
 
 @Component({
   selector: 'app-tag-badge',
   templateUrl: './tag-badge.component.html',
   imports: [
     MatIcon,
-    MatTooltip,
-    NgIf
-  ],
+    MatTooltip
+],
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./tag-badge.component.scss']
 })
 export class TagBadgeComponent {
